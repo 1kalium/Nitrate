@@ -15,7 +15,7 @@ public static class SimpleModeUtils
         Console.ResetColor();
     }
     
-    public static void PrintDocLine(int y, bool showCursor = true)
+    public static void PrintDocLine(int y, bool highlight = true)
     {
         string line = Doc.Buffer.GetLine(y);
         int posX = Doc.Buffer.Position.X;
@@ -25,14 +25,14 @@ public static class SimpleModeUtils
         for (int i = 0; i < line.Length; ++i) 
         {
             // Show a faux cursor
-            if (i == Doc.Buffer.Position.X && showCursor)
+            if (i == Doc.Buffer.Position.X && highlight)
                 ConsoleWriteCharInverted(line[i]);
             else
                 Console.Write(line[i]);
         }
         
         // Show the faux cursor beyond the line
-        if (posX >= line.Length)
+        if (posX >= line.Length && highlight)
         {
             ConsoleWriteCharInverted(' ');
         }
