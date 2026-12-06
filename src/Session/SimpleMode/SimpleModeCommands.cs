@@ -6,8 +6,8 @@ using static SimpleModeUtils;
 public class SimpleModeCommands
 {
     public record Command(string CommandName, string CommandDescription);
-    
-    public static Dictionary<Command, Action> CommandMap = new()
+
+    private static readonly Dictionary<Command, Action> _commandMap = new()
     {
         {new Command("i", "Insert at the current cursor position"), CommandBufferInsert},
         {new Command("a", "Append a new line at the current position"), CommandBufferAppendLine},
@@ -42,7 +42,7 @@ public class SimpleModeCommands
 
         try
         {
-            CommandMap.FirstOrDefault(x => x.Key.CommandName == input).Value();
+            _commandMap.FirstOrDefault(x => x.Key.CommandName == input).Value();
         }
         catch (NullReferenceException)
         {
@@ -195,7 +195,7 @@ public class SimpleModeCommands
     {
         Console.WriteLine("\nCommands list:\n");
         
-        foreach (var command in CommandMap)
+        foreach (var command in _commandMap)
         {
             Console.WriteLine($"{command.Key.CommandName}");
             Console.WriteLine($"    {command.Key.CommandDescription}");

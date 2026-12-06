@@ -8,7 +8,7 @@ namespace Nitrate;
 /// </summary>
 public class Document
 {
-    public readonly Buffer Buffer = new Buffer();
+    public readonly Buffer Buffer = new();
     public string FileName = "Untitled";
     private string _filePath = Directory.GetCurrentDirectory();
     private bool _fileLoaded;
