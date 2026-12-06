@@ -10,8 +10,12 @@ public static class SimpleModeSession
 {
     public static Document Doc;
     public static bool Running = true;
+    public static Clipboard SessionClipboard;
+    
     public static void StartSession(string[] args)
     {
+        SessionClipboard = new Clipboard();
+        
         // Assume the last argument provided is the file provided to edit. If no file is provided, then 
         string file = "";
         
@@ -26,6 +30,8 @@ public static class SimpleModeSession
                           " functions you may expect may be incomplete or buggy. Use at your own discretion");
         Console.WriteLine("NOTICE: Currently running in simple mode. A full user interface will be added in future builds.\n");
 
+        // Assign event handler
+        SessionClipboard.CBoardEventHandler += OnMessageEvent;
         Doc.DocEventHandler += OnMessageEvent;
     }
     

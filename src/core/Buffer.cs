@@ -106,6 +106,11 @@ public class Buffer
         return _buffer[index];
     }
 
+    public string GetCurrentLine()
+    {
+        return _buffer[Position.Y];
+    }
+
     /// <summary>
     /// Simple wrapper around Position.Y that increments it by 1 for visual purposes
     /// </summary>

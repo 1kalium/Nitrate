@@ -16,6 +16,9 @@ public class SimpleModeCommands
         {new Command("dl", "Delete the contents of the current line"), CommandBufferDeleteLine},
         {new Command("de", "Delete everything  to the end of the current line"), CommandBufferDeleteToEndOfLine},
         {new Command("ds", "Delete everything to the start of the current line"), CommandBufferDeleteToStartOfLine},
+        {new Command("c", "Copy the contents of the line"), CommandBufferCopy},
+        {new Command("x", "Cut the contents of the line"), CommandBufferCut},
+        {new Command("v", "Paste the contents of the copied line"), CommandBufferPaste},
         {new Command("h", "Move the editing cursor by one to the left"), CommandMoveCursorLeft},
         {new Command("l", "Move the editing cursor by one to the right"), CommandMoveCursorRight},
         {new Command("k", "Move the editing cursor by one up"), CommandMoveCursorUp},
@@ -90,6 +93,22 @@ public class SimpleModeCommands
     public static void CommandBufferDeleteToStartOfLine()
     {
         Doc.Buffer.DeleteToStartOfLine();;
+    }
+
+    public static void CommandBufferCopy()
+    {
+        SessionClipboard.Copy(Doc.Buffer.GetCurrentLine());
+    }
+
+    public static void CommandBufferCut()
+    {
+        SessionClipboard.Copy(Doc.Buffer.GetCurrentLine());
+        Doc.Buffer.EraseLine();
+    }
+
+    public static void CommandBufferPaste()
+    {
+        Doc.Buffer.Insert(SessionClipboard.Paste());
     }
 
     public static void CommandMoveCursorLeft()
