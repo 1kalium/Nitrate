@@ -87,15 +87,6 @@ public static class SimpleModeUtils
         return integer;
     }
     
-    /* Messages */
-    
-    public enum MessageType
-    {
-        None,
-        Warning,
-        Error
-    }
-
     /// <summary>
     /// Used for displaying notice/error messages to the user
     /// </summary>
