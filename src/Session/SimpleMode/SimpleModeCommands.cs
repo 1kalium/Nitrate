@@ -192,7 +192,6 @@ public class SimpleModeCommands
     
     public static void CommandDocInfo()
     {
-        
         Console.WriteLine($"\"{Doc.FileName}\"");
         Console.WriteLine($"Len: {Doc.Buffer.LineCount}");
         

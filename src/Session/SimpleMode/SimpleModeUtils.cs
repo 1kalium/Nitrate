@@ -7,9 +7,18 @@ using static SimpleModeCommands;
 
 public static class SimpleModeUtils
 {
+    private static void ConsoleWriteCharInverted(char c)
+    {
+        Console.BackgroundColor = ConsoleColor.White;
+        Console.ForegroundColor = ConsoleColor.Black;
+        Console.Write(c);
+        Console.ResetColor();
+    }
+    
     public static void PrintDocLine(int y, bool showCursor = true)
     {
         string line = Doc.Buffer.GetLine(y);
+        int posX = Doc.Buffer.Position.X;
         
         Console.Write($" {y + 1}|");
         
@@ -17,14 +26,17 @@ public static class SimpleModeUtils
         {
             // Show a faux cursor
             if (i == Doc.Buffer.Position.X && showCursor)
-            {
-                Console.BackgroundColor = ConsoleColor.White;
-                Console.ForegroundColor = ConsoleColor.Black;
-            }
-            Console.Write(line[i]);
-            
-            Console.ResetColor();
+                ConsoleWriteCharInverted(line[i]);
+            else
+                Console.Write(line[i]);
         }
+        
+        // Show the faux cursor beyond the line
+        if (posX >= line.Length)
+        {
+            ConsoleWriteCharInverted(' ');
+        }
+        
         Console.WriteLine();
     }
 
