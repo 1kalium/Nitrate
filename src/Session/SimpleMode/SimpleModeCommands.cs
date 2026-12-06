@@ -169,6 +169,7 @@ public class SimpleModeCommands
         if (saved) return;
 
         string fileName = QueryInput("Enter a name for the new file: ");
+        
         if (File.Exists(fileName))
         {
             bool overwrite = QueryYnInput("File with that name already exists. Overwrite anyway?");

@@ -42,9 +42,14 @@ public static class SimpleModeUtils
 
     public static string QueryInput(string prompt = "", string caret = "")
     {
-        Console.WriteLine($"\n{prompt}");
-        Console.Write(caret);
-        string input = Console.ReadLine();
+        string input;
+        do
+        {
+            Console.WriteLine($"\n{prompt}");
+            Console.Write(caret);
+            input = Console.ReadLine();
+        } while (input == "");
+        
         return input;
     }
 
