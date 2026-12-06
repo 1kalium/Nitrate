@@ -14,7 +14,7 @@ public class SimpleModeCommands
         {new Command("d", "Delete at the current cursor position"), CommandBufferDelete},
         {new Command("da", "Delete a specified amount of characters at the current position"), CommandBufferDeleteAmount},
         {new Command("dl", "Delete the contents of the current line"), CommandBufferDeleteLine},
-        {new Command("de", "Delete everything  to the end of the current line"), CommandBufferDeleteToEndOfLine},
+        {new Command("de", "Delete everything to the end of the current line"), CommandBufferDeleteToEndOfLine},
         {new Command("ds", "Delete everything to the start of the current line"), CommandBufferDeleteToStartOfLine},
         {new Command("c", "Copy the contents of the line"), CommandBufferCopy},
         {new Command("x", "Cut the contents of the line"), CommandBufferCut},

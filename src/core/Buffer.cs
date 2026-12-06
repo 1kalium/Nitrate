@@ -158,7 +158,7 @@ public class Buffer
             }
             
             // Delete the line if there is nothing left
-            if (IsCurrentLineEmpty() && Position.Y > 0)
+            if (IsCurrentLineEmpty() && Position.Y > 0 && !alreadyDeleted)
             {
                 DeleteLine();
                 alreadyDeleted = true;
