@@ -186,7 +186,10 @@ public class SimpleModeCommands
         {
             bool forceQuit = QueryYnInput("File has not yet been saved. Are you sure you want to quit?");
             if (!forceQuit)
+            {
                 CommandDocumentSaveFile();
+                return;
+            }
         }
         Running = false;
     }
