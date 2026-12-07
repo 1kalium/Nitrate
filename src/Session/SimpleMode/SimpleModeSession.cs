@@ -20,9 +20,13 @@ public static class SimpleModeSession
         string file = "";
         
         if (args.Length > 0)
-            file = args.Last();  
+        {
+            string getFile = args.Last();
+            if (Path.Exists(getFile))
+                file = getFile;
+        }
         
-        Doc = file.Length > 0 ? new Document() : new Document(file);
+        Doc = file.Length > 0 ? new Document(file) : new Document();
         
         Console.WriteLine($"{State.Version} (simple mode)");
         Console.WriteLine("Welcome!");
