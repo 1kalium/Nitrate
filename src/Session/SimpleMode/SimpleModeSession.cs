@@ -11,10 +11,12 @@ public static class SimpleModeSession
     public static Document Doc;
     public static bool Running = true;
     public static Clipboard SessionClipboard;
+    public static SimpleModeCommandPrompt CommandPrompt;
     
     public static void StartSession(string[] args)
     {
         SessionClipboard = new Clipboard();
+        CommandPrompt = new SimpleModeCommandPrompt();
         
         // Assume the last argument provided is the file provided to edit. If no file is provided, then 
         string file = "";
@@ -46,7 +48,7 @@ public static class SimpleModeSession
     {
         while (Running)
         {
-            QueryCommandInput();
+            CommandPrompt.Query();
         }
     }
 }

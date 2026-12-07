@@ -3,11 +3,11 @@
 using static SimpleModeSession;
 using static SimpleModeUtils;
 
-public class SimpleModeCommands
+public static class SimpleModeCommands
 {
-    public record Command(string CommandName, string CommandDescription);
+    public record struct Command(string CommandName, string CommandDescription);
 
-    private static readonly Dictionary<Command, Action> _commandMap = new()
+    public static readonly Dictionary<Command, Action> CommandMap = new()
     {
         {new Command("i", "Insert at the current cursor position"), CommandBufferInsert},
         {new Command("a", "Append a new line at the current position"), CommandBufferAppendLine},
@@ -35,23 +35,6 @@ public class SimpleModeCommands
         {new Command("?", "Display this help menu"), CommandHelp},
     };
     
-    public static void QueryCommandInput()
-    {
-        PrintDocLine(Doc.Buffer.Position.Y);
-        Console.Write("> ");
-        string? input = Console.ReadLine().ToLower();
-
-        if (input == "") return;
-
-        try
-        {
-            _commandMap.FirstOrDefault(x => x.Key.CommandName == input).Value();
-        }
-        catch (NullReferenceException)
-        {
-            Message("Invalid command. Try again", Events.Type.Error);
-        }
-    }
     
     /* COMMANDS IMPLEMENTATION
      * Note: Commands must be in the specified order in which they are created in the command map
@@ -217,7 +200,7 @@ public class SimpleModeCommands
     {
         Console.WriteLine("\nCommands list:\n");
         
-        foreach (var command in _commandMap)
+        foreach (var command in CommandMap)
         {
             Console.WriteLine($"{command.Key.CommandName}");
             Console.WriteLine($"    {command.Key.CommandDescription}");
