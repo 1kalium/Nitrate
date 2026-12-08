@@ -12,8 +12,8 @@ public static class SimpleModeCommands
         {new Command("i", "", "Enter multi-line insert mode. To exit, just input a full stop character."), CommandBufferInsertLines},
         {new Command("ii", "", "Insert a single line from the current cursor position"), CommandBufferInsertOnce},
         {new Command("ir", "", "Replace the line and insert characters once"), CommandBufferInsertReplace},
-        {new Command("a", "", "Append a new line to the buffer from the current position"), CommandBufferAppendLine},
-        {new Command("d", "[N] (amount of times to delete)", "Delete at the current cursor position"), CommandBufferDelete},
+        {new Command("a", "[N]", "Append a new line to the buffer from the current position"), CommandBufferAppendLine},
+        {new Command("d", "[N]", "Delete at the current cursor position"), CommandBufferDelete},
         // {new Command("da", "", "Delete a specified amount of characters at the current position"), CommandBufferDeleteAmount},
         {new Command("dl", "", "Delete the contents of the current line"), CommandBufferDeleteLine},
         {new Command("de", "", "Delete everything to the end of the current line"), CommandBufferDeleteToEndOfLine},
@@ -21,16 +21,16 @@ public static class SimpleModeCommands
         {new Command("c", "", "Copy the contents of the line"), CommandBufferCopy},
         {new Command("x", "", "Cut the contents of the line"), CommandBufferCut},
         {new Command("v", "", "Paste the contents of the copied line"), CommandBufferPaste},
-        {new Command("h", "[N] (amount of times to move)", "Move the editing cursor by one to the left"), CommandMoveCursorLeft},
-        {new Command("l", "[N] (amount of times to move)", "Move the editing cursor by one to the right"), CommandMoveCursorRight},
-        {new Command("k", "[N] (amount of times to move)", "Move the editing cursor by one up"), CommandMoveCursorUp},
-        {new Command("j", "[N] (amount of times to move)", "Move the editing cursor by one down"), CommandMoveCursorDown},
+        {new Command("h", "[N]", "Move the editing cursor by one to the left"), CommandMoveCursorLeft},
+        {new Command("l", "[N]", "Move the editing cursor by one to the right"), CommandMoveCursorRight},
+        {new Command("k", "[N]", "Move the editing cursor by one up"), CommandMoveCursorUp},
+        {new Command("j", "[N]", "Move the editing cursor by one down"), CommandMoveCursorDown},
         {new Command("e", "", "Move the editing cursor to the end of the line"), CommandMoveCursorEnd},
         {new Command("s", "", "Move the editing cursor to the start of the line"), CommandMoveCursorHome},
         {new Command("g", "", "Move the editing cursor to a specific line"), CommandMoveCursorToLine},
         {new Command("p", "", "Print the editing cursor's position"), CommandPrintEditorCursorPos},
-        {new Command("o", "[FILE] (file to open)", "Open a file for editing"), CommandDocumentOpenFile},
-        {new Command("w", "[FILE] (file to write to)", "Save the opened file"), CommandDocumentSaveFile},
+        {new Command("o", "[FILE]", "Open a file for editing"), CommandDocumentOpenFile},
+        {new Command("w", "[FILE]", "Save the opened file"), CommandDocumentSaveFile},
         {new Command("q", "'force' (quit without saving)", "Quit the program (does not save the file at this time)"), CommandQuit},
         {new Command("!", "", "Show info about file"), CommandDocInfo},
         {new Command("/", "", "List all the lines within the file"), CommandDocPrint},
@@ -78,7 +78,10 @@ public static class SimpleModeCommands
     
     public static void CommandBufferAppendLine(string[] args)
     {
-        Doc.Buffer.AppendLine();
+        if (args.Length > 0)
+            Doc.Buffer.AppendLine(CommandPrompt.ParseInt(args.First()));
+        else
+            Doc.Buffer.AppendLine();
     }
 
     public static void CommandBufferDelete(string[] args)

@@ -227,14 +227,23 @@ public class Buffer
     /// Append inserts a new line, taking the content in front of the cursor and putting that on the new line.
     /// Likewise, the content behind the cursor is left on the current line.
     /// </summary>
-    public void AppendLine()
+    public void AppendLine(int amount = 1)
     {
-        _buffer.Insert(Position.Y + 1, _buffer[Position.Y][Position.X..]);
-        _buffer[Position.Y] = _buffer[Position.Y][..Position.X];
-        Position.Down();
-        Position.Home();
+        bool edited = false;
+        while (amount > 0)
+        {
+            _buffer.Insert(Position.Y + 1, _buffer[Position.Y][Position.X..]);
+            _buffer[Position.Y] = _buffer[Position.Y][..Position.X];
+            Position.Down();
+            Position.Home();
 
-        State = BufferState.Modified;
+            if (!edited)
+                edited = true;
+            --amount;
+        }
+
+        if (edited)
+            State = BufferState.Modified;
     }
     
     /* DEBUG */

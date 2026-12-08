@@ -16,7 +16,13 @@ public class SimpleModeCommandPrompt
         string input = Console.ReadLine().ToLower();
         if (input == "") return;
         
+        // Split the string into separate arguments and set to lowercase to prevent case sensitivity
         string[] args = input.Split(' ');
+        for (int i = 0; i < args.Length; ++i)
+        {
+            args[i] = args[i].ToLower();
+        }
+        
         string command = args.First();
             
         try
