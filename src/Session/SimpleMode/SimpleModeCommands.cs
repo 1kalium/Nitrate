@@ -18,6 +18,7 @@ public static class SimpleModeCommands
         {new Command("dl", "", "Delete the contents of the current line"), CommandBufferDeleteLine},
         {new Command("de", "", "Delete everything to the end of the current line"), CommandBufferDeleteToEndOfLine},
         {new Command("ds", "", "Delete everything to the start of the current line"), CommandBufferDeleteToStartOfLine},
+        {new Command("df", "", "Delete everything inside of the buffer"), CommandBufferDeleteEverything},
         {new Command("c", "", "Copy the contents of the line"), CommandBufferCopy},
         {new Command("x", "", "Cut the contents of the line"), CommandBufferCut},
         {new Command("v", "", "Paste the contents of the copied line"), CommandBufferPaste},
@@ -113,6 +114,14 @@ public static class SimpleModeCommands
     public static void CommandBufferDeleteToStartOfLine(string[] args)
     {
         Doc.Buffer.DeleteToStartOfLine();
+    }
+
+    public static void CommandBufferDeleteEverything(string [] args)
+    {
+        bool confirmReset = QueryYnInput("Are you sure you want to delete everything within the buffer?");
+        
+        if (confirmReset)
+            Doc.Buffer.Reset();
     }
 
     public static void CommandBufferCopy(string[] args)

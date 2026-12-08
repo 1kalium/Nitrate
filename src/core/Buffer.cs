@@ -69,7 +69,6 @@ public class Buffer
     
     /* Functionality */
     
-    // Used mainly for testing
     public void Reset()
     {
         _buffer = [""];
