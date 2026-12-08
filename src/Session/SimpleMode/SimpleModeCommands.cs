@@ -5,133 +5,179 @@ using static SimpleModeUtils;
 
 public static class SimpleModeCommands
 {
-    public record struct Command(string CommandName, string CommandDescription);
-
-    public static readonly Dictionary<Command, Action> CommandMap = new()
-    {
-        {new Command("i", "Insert at the current cursor position"), CommandBufferInsert},
-        {new Command("a", "Append a new line at the current position"), CommandBufferAppendLine},
-        {new Command("d", "Delete at the current cursor position"), CommandBufferDelete},
-        {new Command("da", "Delete a specified amount of characters at the current position"), CommandBufferDeleteAmount},
-        {new Command("dl", "Delete the contents of the current line"), CommandBufferDeleteLine},
-        {new Command("de", "Delete everything to the end of the current line"), CommandBufferDeleteToEndOfLine},
-        {new Command("ds", "Delete everything to the start of the current line"), CommandBufferDeleteToStartOfLine},
-        {new Command("c", "Copy the contents of the line"), CommandBufferCopy},
-        {new Command("x", "Cut the contents of the line"), CommandBufferCut},
-        {new Command("v", "Paste the contents of the copied line"), CommandBufferPaste},
-        {new Command("h", "Move the editing cursor by one to the left"), CommandMoveCursorLeft},
-        {new Command("l", "Move the editing cursor by one to the right"), CommandMoveCursorRight},
-        {new Command("k", "Move the editing cursor by one up"), CommandMoveCursorUp},
-        {new Command("j", "Move the editing cursor by one down"), CommandMoveCursorDown},
-        {new Command("e", "Move the editing cursor to the end of the line"), CommandMoveCursorEnd},
-        {new Command("s", "Move the editing cursor to the start of the line"), CommandMoveCursorHome},
-        {new Command("g", "Move the editing cursor to a specific line"), CommandMoveCursorToLine},
-        {new Command("p", "Print the editing cursor's position"), CommandPrintEditorCursorPos},
-        {new Command("o", "Open a file for editing"), CommandDocumentOpenFile},
-        {new Command("w", "Save the opened file"), CommandDocumentSaveFile},
-        {new Command("q", "Quit the program (does not save the file at this time)"), CommandQuit},
-        {new Command("!", "Show info about file"), CommandDocInfo},
-        {new Command("/", "List all the lines within the file"), CommandDocPrint},
-        {new Command("?", "Display this help menu"), CommandHelp},
-    };
+    public record struct Command(string CommandName, string Args, string CommandDescription);
     
+    public static readonly Dictionary<Command, Action<string []>> CommandMap = new()
+    {
+        {new Command("i", "", "Enter multi-line insert mode. To exit, just input a full stop character."), CommandBufferInsertLines},
+        {new Command("ii", "", "Insert a single line from the current cursor position"), CommandBufferInsertOnce},
+        {new Command("ir", "", "Replace the line and insert characters once"), CommandBufferInsertReplace},
+        {new Command("a", "", "Append a new line to the buffer from the current position"), CommandBufferAppendLine},
+        {new Command("d", "[N] (amount of times to delete)", "Delete at the current cursor position"), CommandBufferDelete},
+        // {new Command("da", "", "Delete a specified amount of characters at the current position"), CommandBufferDeleteAmount},
+        {new Command("dl", "", "Delete the contents of the current line"), CommandBufferDeleteLine},
+        {new Command("de", "", "Delete everything to the end of the current line"), CommandBufferDeleteToEndOfLine},
+        {new Command("ds", "", "Delete everything to the start of the current line"), CommandBufferDeleteToStartOfLine},
+        {new Command("c", "", "Copy the contents of the line"), CommandBufferCopy},
+        {new Command("x", "", "Cut the contents of the line"), CommandBufferCut},
+        {new Command("v", "", "Paste the contents of the copied line"), CommandBufferPaste},
+        {new Command("h", "[N] (amount of times to move)", "Move the editing cursor by one to the left"), CommandMoveCursorLeft},
+        {new Command("l", "[N] (amount of times to move)", "Move the editing cursor by one to the right"), CommandMoveCursorRight},
+        {new Command("k", "[N] (amount of times to move)", "Move the editing cursor by one up"), CommandMoveCursorUp},
+        {new Command("j", "[N] (amount of times to move)", "Move the editing cursor by one down"), CommandMoveCursorDown},
+        {new Command("e", "", "Move the editing cursor to the end of the line"), CommandMoveCursorEnd},
+        {new Command("s", "", "Move the editing cursor to the start of the line"), CommandMoveCursorHome},
+        {new Command("g", "", "Move the editing cursor to a specific line"), CommandMoveCursorToLine},
+        {new Command("p", "", "Print the editing cursor's position"), CommandPrintEditorCursorPos},
+        {new Command("o", "[FILE] (file to open)", "Open a file for editing"), CommandDocumentOpenFile},
+        {new Command("w", "[FILE] (file to write to)", "Save the opened file"), CommandDocumentSaveFile},
+        {new Command("q", "'force' (quit without saving)", "Quit the program (does not save the file at this time)"), CommandQuit},
+        {new Command("!", "", "Show info about file"), CommandDocInfo},
+        {new Command("/", "", "List all the lines within the file"), CommandDocPrint},
+        {new Command("?", "", "Display this help menu"), CommandHelp},
+    };
     
     /* COMMANDS IMPLEMENTATION
      * Note: Commands must be in the specified order in which they are created in the command map
      */
     
-    public static void CommandBufferInsert()
+    /// <summary>
+    /// Adapted the command to an ed-like input interface
+    /// </summary>
+    public static void CommandBufferInsertLines(string[] args)
     {
-        string insertionData = Console.ReadLine();
-        Doc.Buffer.Insert(insertionData);
+        List<string> inputBuffer = [];
+        string input;
+
+        // Query user input
+        while ((input = Console.ReadLine()) != ".")
+        {
+            inputBuffer.Add(input);
+        }
+
+        for (int i = 0; i < inputBuffer.Count; ++i)
+        {
+            Doc.Buffer.Insert(inputBuffer[i]);
+            if (i < inputBuffer.Count - 1)
+                Doc.Buffer.AppendLine();
+        }
+    }
+
+    // Equivalent to the previous v0.1 insert command.
+    public static void CommandBufferInsertOnce(string[] args)
+    {
+        string input = Console.ReadLine();
+        Doc.Buffer.Insert(input);
+    }
+
+    public static void CommandBufferInsertReplace(string[] args)
+    {
+        Doc.Buffer.EraseLine();
+        CommandBufferInsertOnce(args);
     }
     
-    public static void CommandBufferAppendLine()
+    public static void CommandBufferAppendLine(string[] args)
     {
         Doc.Buffer.AppendLine();
     }
 
-    public static void CommandBufferDelete()
+    public static void CommandBufferDelete(string[] args)
     {
-        Doc.Buffer.Delete();
+        if (args.Length > 0)
+            Doc.Buffer.Delete(CommandPrompt.ParseInt(args.First()));
+        else
+            Doc.Buffer.Delete();
     }
 
-    public static void CommandBufferDeleteAmount()
+    [Obsolete]
+    public static void CommandBufferDeleteAmount(string[] args)
     {
         int amount = QueryIntegerInput("Enter the specified amount of times to delete characters", true);
         Doc.Buffer.Delete(amount);
     }
 
-    public static void CommandBufferDeleteLine()
+    public static void CommandBufferDeleteLine(string[] args)
     {
         Doc.Buffer.EraseLine();
         Doc.Buffer.Delete();
     }
 
-    public static void CommandBufferDeleteToEndOfLine()
+    public static void CommandBufferDeleteToEndOfLine(string[] args)
     {
         Doc.Buffer.DeleteToEndOfLine();
     }
     
-    public static void CommandBufferDeleteToStartOfLine()
+    public static void CommandBufferDeleteToStartOfLine(string[] args)
     {
-        Doc.Buffer.DeleteToStartOfLine();;
+        Doc.Buffer.DeleteToStartOfLine();
     }
 
-    public static void CommandBufferCopy()
+    public static void CommandBufferCopy(string[] args)
     {
         SessionClipboard.Copy(Doc.Buffer.GetCurrentLine());
     }
 
-    public static void CommandBufferCut()
+    public static void CommandBufferCut(string[] args)
     {
         SessionClipboard.Copy(Doc.Buffer.GetCurrentLine());
         Doc.Buffer.EraseLine();
     }
 
-    public static void CommandBufferPaste()
+    public static void CommandBufferPaste(string[] args)
     {
         Doc.Buffer.Insert(SessionClipboard.Paste());
     }
 
-    public static void CommandMoveCursorLeft()
+    public static void CommandMoveCursorLeft(string[] args)
     {
-        Doc.Buffer.Position.Left();
+        if (args.Length > 0)
+            Doc.Buffer.Position.Left(CommandPrompt.ParseInt(args.First()));
+        else
+            Doc.Buffer.Position.Left();
     }
     
-    public static void CommandMoveCursorRight()
+    public static void CommandMoveCursorRight(string[] args)
     {
-        Doc.Buffer.Position.Right();
+        if (args.Length > 0)
+            Doc.Buffer.Position.Right(CommandPrompt.ParseInt(args.First()));
+        else
+            Doc.Buffer.Position.Right();
     }
     
-    public static void CommandMoveCursorUp()
+    public static void CommandMoveCursorUp(string[] args)
     {
-        Doc.Buffer.Position.Up();
+        if (args.Length > 0)
+            Doc.Buffer.Position.Up(CommandPrompt.ParseInt(args.First()));
+        else
+            Doc.Buffer.Position.Up();
     }
     
-    public static void CommandMoveCursorDown()
+    public static void CommandMoveCursorDown(string[] args)
     {
-        Doc.Buffer.Position.Down();
+        if (args.Length > 0)
+            Doc.Buffer.Position.Down(CommandPrompt.ParseInt(args.First()));
+        else
+            Doc.Buffer.Position.Down();
     }
 
-    public static void CommandMoveCursorEnd()
+    public static void CommandMoveCursorEnd(string[] args)
     {
         Doc.Buffer.Position.End();
     }
     
-    public static void CommandMoveCursorHome()
+    public static void CommandMoveCursorHome(string[] args)
     {
         Doc.Buffer.Position.Home();
     }
 
-    public static void CommandMoveCursorToLine()
+    public static void CommandMoveCursorToLine(string[] args)
     {
         
         int lineNumber = QueryIntegerInput("Enter line number to go to", true);
         Doc.Buffer.Position.GotoLine(lineNumber);
     }
 
-    public static void CommandPrintEditorCursorPos()
+    public static void CommandPrintEditorCursorPos(string[] args)
     {
         int x = Doc.Buffer.Position.X;
         int y = Doc.Buffer.Position.Y;
@@ -139,14 +185,14 @@ public static class SimpleModeCommands
         Console.WriteLine($"X: {x}, Y: {y}");
     }
 
-    public static void CommandDocumentOpenFile()
+    public static void CommandDocumentOpenFile(string[] args)
     {
         string path = QueryInput("Enter the file name and/or path to load");
         
         Doc.LoadFile(path);
     }
     
-    public static void CommandDocumentSaveFile()
+    public static void CommandDocumentSaveFile(string[] args)
     {
         bool saved = Doc.SaveFile();
         if (saved) return;
@@ -163,21 +209,21 @@ public static class SimpleModeCommands
         Doc.SaveFile();
     }
 
-    public static void CommandQuit()
+    public static void CommandQuit(string[] args)
     {
         if (Doc.Modified)
         {
-            bool forceQuit = QueryYnInput("File has not yet been saved. Are you sure you want to quit?");
-            if (!forceQuit)
+            bool saveFile = QueryYnInput("File has not yet been saved. Do you want to save it?");
+            if (saveFile)
             {
-                CommandDocumentSaveFile();
+                CommandDocumentSaveFile(args);
                 return;
             }
         }
         Running = false;
     }
     
-    public static void CommandDocInfo()
+    public static void CommandDocInfo(string[] args)
     {
         Console.WriteLine($"\"{Doc.FileName}\"");
         Console.WriteLine($"Len: {Doc.Buffer.LineCount}");
@@ -186,24 +232,48 @@ public static class SimpleModeCommands
         Console.WriteLine($"Status: {status}");
     }
 
-    public static void CommandDocPrint()
+    public static void CommandDocPrint(string[] args)
     {
-        Message("Printing all lines within the buffer...", Events.Type.Normal);
+        // Amount of bars '=' to print before printing the file name.
+        const int headingBarWidth = 5;
+        // Amount of space to put before and after the file name.
+        const int headingPadding = 2;
+        /* The amount of space taken up from the file name, and padding to the sides, to match the bottom bar's width.
+        with the header.*/
+        int headingSpaceTaken = headingBarWidth * 2 + headingPadding * 2 + Doc.FileName.Length;
+
+        
+        // Print top header
+        Console.WriteLine();
+        
+        Console.Write(new string('=', headingBarWidth));
+        Console.Write(new string(' ', headingPadding));
+        Console.Write(Doc.FileName);
+        Console.Write(new string(' ', headingPadding));
+        Console.Write(new string('=', headingBarWidth));
+
+        Console.WriteLine();
+        
+        // Print lines
         for (int i = 0; i < Doc.Buffer.LineCount; ++i)
         {
             PrintDocLine(i, false);
         }
-        Console.WriteLine();
+        
+        // Print bottom header
+        Console.Write(new string('=', headingSpaceTaken));
+        
+        Console.WriteLine("\n");
     }
     
-    public static void CommandHelp()
+    public static void CommandHelp(string[] args)
     {
         Console.WriteLine("\nCommands list:\n");
         
         foreach (var command in CommandMap)
         {
             Console.WriteLine($"{command.Key.CommandName}");
-            Console.WriteLine($"    {command.Key.CommandDescription}");
+            Console.WriteLine($"    ARGS: ({command.Key.Args}), {command.Key.CommandDescription}");
         }
         Console.WriteLine();
     }

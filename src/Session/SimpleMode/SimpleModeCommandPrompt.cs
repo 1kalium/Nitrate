@@ -1,4 +1,6 @@
-﻿namespace Nitrate;
+﻿using Type = Nitrate.Events.Type;
+
+namespace Nitrate;
 
 using static SimpleModeCommands;
 using static SimpleModeSession;
@@ -6,37 +8,35 @@ using static SimpleModeUtils;
 
 public class SimpleModeCommandPrompt
 {
-
-    public SimpleModeCommandPrompt()
-    {
-    }
-    
     public void Query()
     {
         PrintDocLine(Doc.Buffer.Position.Y);
         Console.Write("> ");
-        string input = Console.ReadLine().ToLower();
         
-        ParseInput(input);
+        string input = Console.ReadLine().ToLower();
+        if (input == "") return;
+        
+        string[] args = input.Split(' ');
+        string command = args.First();
+            
+        try
+        {
+            CommandMap.FirstOrDefault(x => x.Key.CommandName == command).Value(args[1..]);
+        }
+        catch (NullReferenceException)
+        {
+            Message("Invalid command. Try again", Events.Type.Error);
+        }
     }
 
-    private void ParseInput(string input)
+    public int ParseInt(string soCalledInt)
     {
-        string[] args = input.Split(' ');
-
-        foreach (string arg in args)
+        if (!int.TryParse(soCalledInt, out int actualInt))
         {
-            Console.WriteLine(arg);
+            Message("Not an integer.", Type.Error);
+            return 1;  // 1 is returned to do a regular operation on something that can take multiple amounts of actions.
         }
-        // if (input == "") return;
-        //
-        // try
-        // {
-        //     CommandMap.FirstOrDefault(x => x.Key.CommandName == input).Value();
-        // }
-        // catch (NullReferenceException)
-        // {
-        //     Message("Invalid command. Try again", Events.Type.Error);
-        // }
+
+        return actualInt;
     }
 }
