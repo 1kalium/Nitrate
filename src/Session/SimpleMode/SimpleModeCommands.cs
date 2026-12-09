@@ -206,11 +206,7 @@ public static class SimpleModeCommands
     
     public static void CommandDocumentSaveFile(string[] args)
     {
-        bool saved = Doc.SaveFile();
-        if (saved) return;
-
-        string fileName = QueryInput("Enter a name for the new file: ");
-        
+        string fileName = args.Length > 0 ? args.First() : QueryInput("Enter a name for the new file: ");
         if (File.Exists(fileName))
         {
             bool overwrite = QueryYnInput("File with that name already exists. Overwrite anyway?");
@@ -223,6 +219,12 @@ public static class SimpleModeCommands
 
     public static void CommandQuit(string[] args)
     {
+        if (args.Length > 0 && (args.First() == "force" || args.First() == "f"))
+        {
+            Running = false;
+            return;
+        }
+        
         if (Doc.Modified)
         {
             bool saveFile = QueryYnInput("File has not yet been saved. Do you want to save it?");
