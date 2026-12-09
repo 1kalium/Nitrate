@@ -14,7 +14,7 @@ public class Buffer
     }
     
     private List<string> _buffer;
-    public BufferPosition Position;
+    public BufferCursor Cursor;
     private const int MaxDeleteAmount = byte.MaxValue;  // TODO: Do something with this I guess
 
     // Getters and setters
@@ -25,7 +25,7 @@ public class Buffer
     public Buffer()
     {
         _buffer = [""];
-        Position = new BufferPosition(this, 0, 0);
+        Cursor = new BufferCursor(this, 0, 0);
         State = BufferState.Normal;
     }
 
@@ -91,8 +91,8 @@ public class Buffer
     public void Reset()
     {
         _buffer = [""];
-        Position = null;
-        Position = new BufferPosition(this, 0, 0);
+        Cursor = null;
+        Cursor = new BufferCursor(this, 0, 0);
     }
 
     public bool IsEmpty()
@@ -102,7 +102,7 @@ public class Buffer
 
     public bool IsCurrentLineEmpty()
     {
-        return _buffer[Position.Y] is "";
+        return _buffer[Cursor.Y] is "";
     }
 
     // NOTE: This should not be used outside of testing purposes
@@ -126,7 +126,7 @@ public class Buffer
 
     public string GetCurrentLine()
     {
-        return _buffer[Position.Y];
+        return _buffer[Cursor.Y];
     }
 
     /// <summary>
@@ -135,7 +135,7 @@ public class Buffer
     /// <returns>The current line number in the buffer</returns>
     public int GetLineNumber(int y)
     {
-        return Position.Y + 1;
+        return Cursor.Y + 1;
     }
 
     /// <summary>
@@ -144,8 +144,8 @@ public class Buffer
     /// <param name="contents">The data which will be inserted</param>
     public void Insert(string contents)
     {
-        _buffer[Position.Y] = _buffer[Position.Y].Insert(Position.X, contents);
-        Position.Right(contents.Length);
+        _buffer[Cursor.Y] = _buffer[Cursor.Y].Insert(Cursor.X, contents);
+        Cursor.Right(contents.Length);
         
         State = BufferState.Modified;
     }
@@ -169,20 +169,20 @@ public class Buffer
             bool alreadyDeleted = false;
             
             // Take any contents to the right of the cursor and append it to the previous line
-            if (Position.X <= 0 && Position.Y > 0)
+            if (Cursor.X <= 0 && Cursor.Y > 0)
             {
                 JoinLine();
                 alreadyDeleted = true;
             }
             
             // Delete the line if there is nothing left
-            if (IsCurrentLineEmpty() && Position.Y > 0 && !alreadyDeleted)
+            if (IsCurrentLineEmpty() && Cursor.Y > 0 && !alreadyDeleted)
             {
                 DeleteLine();
                 alreadyDeleted = true;
             }
 
-            if (Position.X > 0 && !alreadyDeleted)
+            if (Cursor.X > 0 && !alreadyDeleted)
                 DeleteCharacter();
             
             --amount;
@@ -196,29 +196,29 @@ public class Buffer
 
     public void EraseLine()
     {
-        _buffer[Position.Y] = "";
-        Position.Home();
+        _buffer[Cursor.Y] = "";
+        Cursor.Home();
     }
 
     private void DeleteLine()
     {
-        --Position.Y;
-        _buffer.RemoveAt(Position.Y + 1);
-        Position.X = _buffer[Position.Y].Length;
+        --Cursor.Y;
+        _buffer.RemoveAt(Cursor.Y + 1);
+        Cursor.X = _buffer[Cursor.Y].Length;
     }
 
     private void JoinLine()
     {
-        string salvagedLine = _buffer[Position.Y];
+        string salvagedLine = _buffer[Cursor.Y];
         DeleteLine();
         Insert(salvagedLine);
-        Position.Left(salvagedLine.Length);
+        Cursor.Left(salvagedLine.Length);
     }
     
     private void DeleteCharacter()
     {
-        _buffer[Position.Y] = _buffer[Position.Y].Remove(Position.X - 1, 1);
-        --Position.X;
+        _buffer[Cursor.Y] = _buffer[Cursor.Y].Remove(Cursor.X - 1, 1);
+        --Cursor.X;
     }
     
     // Misc deletion functions
@@ -228,15 +228,15 @@ public class Buffer
     /// </summary>
     public void DeleteToEndOfLine()
     {
-        int oldX = Position.X;
-        Position.End();
-        int amountToDelete = Position.X - oldX;
+        int oldX = Cursor.X;
+        Cursor.End();
+        int amountToDelete = Cursor.X - oldX;
         Delete(amountToDelete);
     }
     
     public void DeleteToStartOfLine()
     {
-        while (Position.X > 0)
+        while (Cursor.X > 0)
             Delete();
     }
 
@@ -250,10 +250,10 @@ public class Buffer
         bool edited = false;
         while (amount > 0)
         {
-            _buffer.Insert(Position.Y + 1, _buffer[Position.Y][Position.X..]);
-            _buffer[Position.Y] = _buffer[Position.Y][..Position.X];
-            Position.Down();
-            Position.Home();
+            _buffer.Insert(Cursor.Y + 1, _buffer[Cursor.Y][Cursor.X..]);
+            _buffer[Cursor.Y] = _buffer[Cursor.Y][..Cursor.X];
+            Cursor.Down();
+            Cursor.Home();
 
             if (!edited)
                 edited = true;
@@ -273,7 +273,7 @@ public class Buffer
     /// </summary>
     public void DebugDump(bool awaitConfirmation = true)
     {
-        Console.WriteLine($"Position: X: {Position.X}, Y: {Position.Y}");
+        Console.WriteLine($"Position: X: {Cursor.X}, Y: {Cursor.Y}");
         Console.WriteLine($"Line count: {_buffer.Count}");
         
         for (int i = 0; i < _buffer.Count; ++i)

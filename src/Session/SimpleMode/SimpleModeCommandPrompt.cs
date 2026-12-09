@@ -10,7 +10,7 @@ public class SimpleModeCommandPrompt
 {
     public void Query()
     {
-        PrintDocLine(Doc.Buffer.Position.Y);
+        PrintDocLine(Doc.Buffer.Cursor.Y);
         Console.Write("> ");
         
         string input = Console.ReadLine().ToLower();

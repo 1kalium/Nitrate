@@ -144,56 +144,56 @@ public static class SimpleModeCommands
     public static void CommandMoveCursorLeft(string[] args)
     {
         if (args.Length > 0)
-            Doc.Buffer.Position.Left(CommandPrompt.ParseInt(args.First()));
+            Doc.Buffer.Cursor.Left(CommandPrompt.ParseInt(args.First()));
         else
-            Doc.Buffer.Position.Left();
+            Doc.Buffer.Cursor.Left();
     }
     
     public static void CommandMoveCursorRight(string[] args)
     {
         if (args.Length > 0)
-            Doc.Buffer.Position.Right(CommandPrompt.ParseInt(args.First()));
+            Doc.Buffer.Cursor.Right(CommandPrompt.ParseInt(args.First()));
         else
-            Doc.Buffer.Position.Right();
+            Doc.Buffer.Cursor.Right();
     }
     
     public static void CommandMoveCursorUp(string[] args)
     {
         if (args.Length > 0)
-            Doc.Buffer.Position.Up(CommandPrompt.ParseInt(args.First()));
+            Doc.Buffer.Cursor.Up(CommandPrompt.ParseInt(args.First()));
         else
-            Doc.Buffer.Position.Up();
+            Doc.Buffer.Cursor.Up();
     }
     
     public static void CommandMoveCursorDown(string[] args)
     {
         if (args.Length > 0)
-            Doc.Buffer.Position.Down(CommandPrompt.ParseInt(args.First()));
+            Doc.Buffer.Cursor.Down(CommandPrompt.ParseInt(args.First()));
         else
-            Doc.Buffer.Position.Down();
+            Doc.Buffer.Cursor.Down();
     }
 
     public static void CommandMoveCursorEnd(string[] args)
     {
-        Doc.Buffer.Position.End();
+        Doc.Buffer.Cursor.End();
     }
     
     public static void CommandMoveCursorHome(string[] args)
     {
-        Doc.Buffer.Position.Home();
+        Doc.Buffer.Cursor.Home();
     }
 
     public static void CommandMoveCursorToLine(string[] args)
     {
         
         int lineNumber = QueryIntegerInput("Enter line number to go to", true);
-        Doc.Buffer.Position.GotoLine(lineNumber);
+        Doc.Buffer.Cursor.GotoLine(lineNumber);
     }
 
     public static void CommandPrintEditorCursorPos(string[] args)
     {
-        int x = Doc.Buffer.Position.X;
-        int y = Doc.Buffer.Position.Y;
+        int x = Doc.Buffer.Cursor.X;
+        int y = Doc.Buffer.Cursor.Y;
         
         Console.WriteLine($"X: {x}, Y: {y}");
     }

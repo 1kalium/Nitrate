@@ -2,7 +2,7 @@
 
 public static class Settings
 {
-    public const string Version = "Nitrate Text Editor v0.2 - codename Aleph";
+    public const string Version = "Nitrate Text Editor v0.3 - codename Aleph";
     public const int ShiftWidth = 4;
 }
 

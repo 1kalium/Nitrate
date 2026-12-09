@@ -3,13 +3,13 @@
 /// <summary>
 /// This class defines the cursor (editing) position within a text buffer.
 /// </summary>
-public class BufferPosition
+public class BufferCursor : ICursor
 {
     private Buffer _buffer;
-    public int X;
-    public int Y;
+    public int X { get; set; }
+    public int Y { get; set; }
 
-    public BufferPosition(Buffer buffer, int x, int y)
+    public BufferCursor(Buffer buffer, int x, int y)
     {
         _buffer = buffer;
         X = x;
@@ -146,12 +146,12 @@ public class BufferPosition
         ClampX();
     }
 
-    public void GotoFileStart()
+    public void GotoStart()
     {
         Y = 0;
     }
 
-    public void GotoFileEnd()
+    public void GotoEnd()
     {
         Y = _buffer.LineCount;
     }
