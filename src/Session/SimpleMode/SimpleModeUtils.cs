@@ -24,25 +24,22 @@ public static class SimpleModeUtils
         
         Console.Write($" {y + 1,-4} |");
 
-        int visualX = 0;
-
-        for (int i = 0; i < line.Length; ++i) 
+        for (int i = 0; i < line.Length; ++i)
         {
             // Jump to the next tabstop
             if (line[i] == '\t')
             {
                 int width = Settings.ShiftWidth - i % Settings.ShiftWidth;
-                visualX += width;
-                
-                for (int j = 0; j < width; ++j)
-                {
-                    if (i + j == visualX)
-                        ConsoleWriteCharInverted(' ');
-                    else
-                        Console.Write(' ');
-                }
 
-                ++visualX;
+                if (i == posX && highlight)
+                {
+                    ConsoleWriteCharInverted(' ');
+                    width -= 1;
+                }
+                
+                Console.Write(new string(' ', width));
+                
+                continue;
             }
             
             // Show a faux cursor
@@ -54,9 +51,7 @@ public static class SimpleModeUtils
         
         // Show the faux cursor beyond the line
         if (posX >= line.Length && highlight)
-        {
             ConsoleWriteCharInverted(' ');
-        }
         
         Console.WriteLine();
     }
