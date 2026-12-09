@@ -32,7 +32,7 @@ public static class SimpleModeCommands
         {new Command("p", "", "Print the editing cursor's position"), CommandPrintEditorCursorPos},
         {new Command("o", "[FILE]", "Open a file for editing"), CommandDocumentOpenFile},
         {new Command("w", "[FILE]", "Save the opened file"), CommandDocumentSaveFile},
-        {new Command("q", "'force' (quit without saving)", "Quit the program (does not save the file at this time)"), CommandQuit},
+        {new Command("q", "'force' or 'f' (quit without saving)", "Quit the program (does not save the file at this time)"), CommandQuit},
         {new Command("!", "", "Show info about file"), CommandDocInfo},
         {new Command("/", "", "List all the lines within the file"), CommandDocPrint},
         {new Command("?", "", "Display this help menu"), CommandHelp},
@@ -133,6 +133,7 @@ public static class SimpleModeCommands
     {
         SessionClipboard.Copy(Doc.Buffer.GetCurrentLine());
         Doc.Buffer.EraseLine();
+        Doc.Buffer.Delete();
     }
 
     public static void CommandBufferPaste(string[] args)
@@ -199,8 +200,7 @@ public static class SimpleModeCommands
 
     public static void CommandDocumentOpenFile(string[] args)
     {
-        string path = QueryInput("Enter the file name and/or path to load");
-        
+        string path = args.Length > 0 ? args.First() : QueryInput("Enter the file name and/or path to load");
         Doc.LoadFile(path);
     }
     

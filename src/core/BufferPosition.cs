@@ -24,6 +24,28 @@ public class BufferPosition
         X = Math.Min(X, _buffer.GetLine(Y).Length);
     }
 
+    /// <summary>
+    /// Used for getting the horizontal position of the cursor in consideration of tabstops.
+    /// Taken from the old codebase as well, which was taken from the Kilo text editor's way of
+    /// doing tabs.
+    /// </summary>
+    /// <returns>The calculated X</returns>
+    public int GetVisualX()
+    {
+        int visualX = 0;
+        string line = _buffer.GetLine(Y);
+        
+        for (int i = 0; i < X; ++i)
+        {
+            if (line[i] == '\t')
+                visualX += State.TabStop - visualX % State.TabStop;
+            else
+                ++visualX;
+        }
+
+        return visualX;
+    }
+
     // TODO: Wrap to end of previous line if applicable
     public void Left(int amount = 1)
     {

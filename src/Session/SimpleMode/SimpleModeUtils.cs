@@ -15,17 +15,19 @@ public static class SimpleModeUtils
         Console.ResetColor();
     }
     
+    // TODO: Get visual X rendered somehow
     public static void PrintDocLine(int y, bool highlight = true)
     {
         string line = Doc.Buffer.GetLine(y);
+
         int posX = Doc.Buffer.Position.X;
         
-        Console.Write($" {y + 1}|");
+        Console.Write($" {y + 1,-4} |");
         
         for (int i = 0; i < line.Length; ++i) 
         {
             // Show a faux cursor
-            if (i == Doc.Buffer.Position.X && highlight)
+            if (i == posX && highlight)
                 ConsoleWriteCharInverted(line[i]);
             else
                 Console.Write(line[i]);
