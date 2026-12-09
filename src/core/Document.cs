@@ -33,18 +33,26 @@ public class Document
         DocEventHandler?.Invoke(this, _eventArgs);
     }
 
-    public void LoadFile(string path)
+    public bool LoadFile(string path)
     {
         if (!Path.Exists(path))
         {
             InvokeEvent(Events.Type.Error, DocumentEvent.FileNotFound, "Failed to load file. Specified file or path does not exist.");
-            return;
+            return false;
         }
 
         SetFileProperties(path);
-        Buffer.LoadFile(_filePath);
+        
+        bool loaded = Buffer.LoadFile(_filePath);
+        if (!loaded)
+        {
+            InvokeEvent(Events.Type.Error, DocumentEvent.FileTypeError, "Incorrect file type provided. May be a directory.");
+            return false;
+        }
 
         InvokeEvent(Events.Type.Normal, DocumentEvent.FileLoaded, $"File '{FileName}' opened for editing.");
+        
+        return false;
     }
 
     public void SetFileProperties(string path)
@@ -61,7 +69,12 @@ public class Document
             return false;
         }
         
-        Buffer.SaveFile(_filePath);
+        bool saved = Buffer.SaveFile(_filePath);
+        if (!saved)
+        {
+            InvokeEvent(Events.Type.Error, DocumentEvent.FileNotFound, "Incorrect file type provided. May be a directory.");
+            return false;
+        }
 
         InvokeEvent(Events.Type.Normal, DocumentEvent.FileSaved, $"File '{FileName}' has been written to disk.");
         return true;

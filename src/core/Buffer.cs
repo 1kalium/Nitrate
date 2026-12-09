@@ -35,25 +35,43 @@ public class Buffer
     /// Loads the specified file into memory (buffer) for viewing and editing.
     /// </summary>
     /// <exception cref="FileNotFoundException">Thrown if the file does not exist.</exception>
-    public void LoadFile(string path)
+    public bool LoadFile(string path)
     {
         if (!Path.Exists(path))
         {
             throw new FileNotFoundException("Failed to load file into buffer. Specified file does not exist.");
         }
-        
-        _buffer = File.ReadLines(path).ToList();
+
+        try
+        {
+            _buffer = File.ReadLines(path).ToList();
+        }
+        catch (Exception e)
+        {
+            return false;
+        }
 
         if (_buffer.Count < 1)
             _buffer = [""];
+
+        return true;
     }
 
     /// <summary>
     /// Writes the buffer back onto disk. This action overwrites all old content.
     /// </summary>
-    public void SaveFile(string path)
+    public bool SaveFile(string path)
     {
-        using (var file = File.OpenWrite(path))
+        FileStream file;
+        try
+        {
+            file = File.OpenWrite(path);
+        }
+        catch (Exception e)
+        {
+            return false;
+        }
+        
         using (var writer = new StreamWriter(file))
         {
             for (int i = 0; i < _buffer.Count - 1; ++i)
@@ -65,6 +83,7 @@ public class Buffer
         }
         
         State = BufferState.Saved;
+        return true;
     }
     
     /* Functionality */

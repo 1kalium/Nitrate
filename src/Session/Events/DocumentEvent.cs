@@ -4,7 +4,7 @@ public enum DocumentEvent
 {
     FileNotFound,
     FileLoaded,
-    FileNotYetLoaded,
+    FileTypeError,
     FileSaved,
 }
 
