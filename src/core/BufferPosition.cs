@@ -32,18 +32,16 @@ public class BufferPosition
     /// <returns>The calculated X</returns>
     public int GetVisualX()
     {
-        int visualX = 0;
+        int offsetX = 0;
         string line = _buffer.GetLine(Y);
         
         for (int i = 0; i < X; ++i)
         {
             if (line[i] == '\t')
-                visualX += State.TabStop - visualX % State.TabStop;
-            else
-                ++visualX;
+                offsetX += Settings.ShiftWidth - offsetX % Settings.ShiftWidth;
         }
 
-        return visualX;
+        return offsetX;
     }
 
     // TODO: Wrap to end of previous line if applicable

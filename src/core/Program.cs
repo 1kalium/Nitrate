@@ -1,9 +1,9 @@
 ﻿namespace Nitrate;
 
-public static class State
+public static class Settings
 {
     public const string Version = "Nitrate Text Editor v0.2 - codename Aleph";
-    public const int TabStop = 4;
+    public const int ShiftWidth = 4;
 }
 
 class Program

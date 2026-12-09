@@ -30,7 +30,7 @@ public static class SimpleModeSession
         
         Doc = file.Length > 0 ? new Document(file) : new Document();
         
-        Console.WriteLine($"{State.Version} (simple mode)");
+        Console.WriteLine($"{Settings.Version} (simple mode)");
         Console.WriteLine("Welcome!");
         Console.WriteLine("\nNOTICE: You are currently running a very early alpha build of the program. Many essential" +
                           " functions you may expect may be incomplete or buggy. Use at your own discretion");

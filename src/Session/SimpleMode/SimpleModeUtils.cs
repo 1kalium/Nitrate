@@ -23,9 +23,28 @@ public static class SimpleModeUtils
         int posX = Doc.Buffer.Position.X;
         
         Console.Write($" {y + 1,-4} |");
-        
+
+        int visualX = 0;
+
         for (int i = 0; i < line.Length; ++i) 
         {
+            // Jump to the next tabstop
+            if (line[i] == '\t')
+            {
+                int width = Settings.ShiftWidth - i % Settings.ShiftWidth;
+                visualX += width;
+                
+                for (int j = 0; j < width; ++j)
+                {
+                    if (i + j == visualX)
+                        ConsoleWriteCharInverted(' ');
+                    else
+                        Console.Write(' ');
+                }
+
+                ++visualX;
+            }
+            
             // Show a faux cursor
             if (i == posX && highlight)
                 ConsoleWriteCharInverted(line[i]);
