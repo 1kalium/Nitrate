@@ -14,7 +14,6 @@ public static class SimpleModeCommands
         {new Command("ir", "", "Replace the line and insert characters once"), CommandBufferInsertReplace},
         {new Command("a", "[N]", "Append a new line to the buffer from the current position"), CommandBufferAppendLine},
         {new Command("d", "[N]", "Delete at the current cursor position"), CommandBufferDelete},
-        // {new Command("da", "", "Delete a specified amount of characters at the current position"), CommandBufferDeleteAmount},
         {new Command("dl", "", "Delete the contents of the current line"), CommandBufferDeleteLine},
         {new Command("de", "", "Delete everything to the end of the current line"), CommandBufferDeleteToEndOfLine},
         {new Command("ds", "", "Delete everything to the start of the current line"), CommandBufferDeleteToStartOfLine},
@@ -26,6 +25,8 @@ public static class SimpleModeCommands
         {new Command("l", "[N]", "Move the editing cursor by one to the right"), CommandMoveCursorRight},
         {new Command("k", "[N]", "Move the editing cursor by one up"), CommandMoveCursorUp},
         {new Command("j", "[N]", "Move the editing cursor by one down"), CommandMoveCursorDown},
+        {new Command("hw", "[N]", "Move the editing cursor by [N] words to the left"), CommandMoveCursorLeftWords},
+        {new Command("lw", "[N]", "Move the editing cursor by [N] words to the right"), CommandMoveCursorRightWords},
         {new Command("e", "", "Move the editing cursor to the end of the line"), CommandMoveCursorEnd},
         {new Command("s", "", "Move the editing cursor to the start of the line"), CommandMoveCursorHome},
         {new Command("g", "", "Move the editing cursor to a specific line"), CommandMoveCursorToLine},
@@ -173,6 +174,22 @@ public static class SimpleModeCommands
             Doc.Buffer.Cursor.Down();
     }
 
+    public static void CommandMoveCursorLeftWords(string[] args)
+    {
+        if (args.Length > 0)
+            Doc.Buffer.Cursor.JumpToPreviousWord(CommandPrompt.ParseInt(args.First()));
+        else
+            Doc.Buffer.Cursor.JumpToPreviousWord();
+    }
+
+    public static void CommandMoveCursorRightWords(string[] args)
+    {
+        if (args.Length > 0)
+            Doc.Buffer.Cursor.JumpToNextWord(CommandPrompt.ParseInt(args.First()));
+        else
+            Doc.Buffer.Cursor.JumpToNextWord();
+    }
+
     public static void CommandMoveCursorEnd(string[] args)
     {
         Doc.Buffer.Cursor.End();
@@ -185,7 +202,12 @@ public static class SimpleModeCommands
 
     public static void CommandMoveCursorToLine(string[] args)
     {
-        
+        if (args.Length > 0)
+        {
+            Doc.Buffer.Cursor.GotoLine(CommandPrompt.ParseInt(args.First()));
+            return;
+        }
+       
         int lineNumber = QueryIntegerInput("Enter line number to go to", true);
         Doc.Buffer.Cursor.GotoLine(lineNumber);
     }

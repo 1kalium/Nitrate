@@ -31,7 +31,7 @@ public class SimpleModeCommandPrompt
         }
         catch (NullReferenceException)
         {
-            Message("Invalid command. Try again", Events.Type.Error);
+            Message("Invalid command. Try again", Type.Error);
         }
     }
 

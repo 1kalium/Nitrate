@@ -1,9 +1,12 @@
-﻿namespace Nitrate;
+﻿using System.Reflection.Metadata;
+using System.Text.RegularExpressions;
+
+namespace Nitrate;
 
 /// <summary>
 /// This class defines the cursor (editing) position within a text buffer.
 /// </summary>
-public class BufferCursor : ICursor
+public partial class BufferCursor : ICursor
 {
     private Buffer _buffer;
     public int X { get; set; }
@@ -120,7 +123,73 @@ public class BufferCursor : ICursor
 
         ClampX();
     }
+    
+    public void JumpToNextWord(int amount = 1)
+    {
+        while (amount > 0 && !IsAtEndOfBuffer())
+        {
+            string line = _buffer.GetLine(Y);
+            
+            // If we're already at the end of a line (or empty line), then jump to the next one
+            if (X >= line.Length && Y + 1 < _buffer.LineCount || line == "")
+            {
+                Right();
+                --amount;
+                continue;
+            }
+            
+            MatchCollection wordTokens = GetWhitespaceTokenFromCurrentPosition(line);
 
+            foreach (Match token in wordTokens)
+            {
+                // Check if the match's index is near the cursor, then jump to that index
+                if (token.Index >= X)
+                {
+                    X = Math.Min(line.Length, X + token.Length);
+                    break;
+                }
+            }
+
+            --amount;
+        }
+    }
+
+    // TODO: Make this work
+    public void JumpToPreviousWord(int amount = 0)
+    {
+        // while (amount > 0 && !IsAtStartOfBuffer())
+        // {
+        //     string line = _buffer.GetLine(Y);
+        //
+        //     while (X >= 0 && Y - 1 > 0 || line == "")
+        //     {
+        //         Left();
+        //         --amount;
+        //         continue;
+        //     }
+        //
+        //     MatchCollection wordTokens = GetWhitespaceTokenFromCurrentPosition(line);
+        //
+        //     foreach (Match token in wordTokens.Reverse())
+        //     {
+        //         if (token.Index <= X)
+        //         {
+        //             X = Math.Max(0, X - token.Length);
+        //             break;
+        //         }
+        //     }
+        //
+        //     --amount;
+        // }
+    }
+
+    private MatchCollection GetWhitespaceTokenFromCurrentPosition(string line)
+    {
+        Regex regex = WhitespaceRegex;
+        return regex.Matches(line, X);
+    }
+    
+    // Other implementations
     public void Home()
     {
         X = 0;
@@ -156,6 +225,12 @@ public class BufferCursor : ICursor
         Y = _buffer.LineCount;
     }
 
+    public void GotoPosition(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+
     public bool IsAtStartOfBuffer()
     {
         return X <= 0 && Y <= 0;
@@ -165,4 +240,7 @@ public class BufferCursor : ICursor
     {
         return X >= _buffer.GetLine(Y).Length && Y >= _buffer.LineCount - 1;
     }
+
+    [GeneratedRegex(@"\S+")]
+    private static partial Regex WhitespaceRegex { get; }
 }

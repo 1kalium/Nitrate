@@ -1,6 +1,5 @@
 ﻿namespace Nitrate;
 
-using static SimpleModeCommands;
 using static SimpleModeEvents;
 
 /// <summary>
