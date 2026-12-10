@@ -225,7 +225,7 @@ public partial class BufferCursor : ICursor
         Y = _buffer.LineCount;
     }
 
-    public void GotoPosition(int x, int y)
+    public void _GotoPosition(int x, int y)
     {
         X = x;
         Y = y;

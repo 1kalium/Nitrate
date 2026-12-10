@@ -17,7 +17,7 @@ public interface ICursor
     void End();
     void GotoStart();
     void GotoEnd();
-    void GotoPosition(int x, int y);
+    void _GotoPosition(int x, int y);
     bool IsAtStartOfBuffer();
     bool IsAtEndOfBuffer();
 }
