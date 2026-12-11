@@ -228,8 +228,18 @@ public static class SimpleModeCommands
     
     public static void CommandDocumentSaveFile(string[] args)
     {
-        string fileName = args.Length > 0 ? args.First() : QueryInput("Enter a name for the new file: ");
-        if (File.Exists(fileName))
+        string fileName;
+        
+        // Check if the file is already loaded
+        if (args.Length > 0)
+            fileName = args.First();
+        else if (!Doc.FileLoaded)
+            fileName = QueryInput("Enter a name for the new file: ");
+        else
+            fileName = Doc.FileName;
+        
+        // Overwrite file option
+        if (File.Exists(fileName) && !Doc.FileLoaded)
         {
             bool overwrite = QueryYnInput("File with that name already exists. Overwrite anyway?");
             if (!overwrite) return;

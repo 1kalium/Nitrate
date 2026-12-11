@@ -17,11 +17,11 @@ public static class SimpleModeSession
         SessionClipboard = new Clipboard();
         CommandPrompt = new SimpleModeCommandPrompt();
         
-        // Assume the last argument provided is the file provided to edit. If no file is provided, then 
         string file = "";
         
         if (args.Length > 0)
         {
+            // Assume the last argument provided is the file provided to edit.
             string getFile = args.Last();
             if (Path.Exists(getFile))
                 file = getFile;

@@ -11,7 +11,7 @@ public class Document
     public readonly Buffer Buffer = new();
     public string FileName = "Untitled";
     private string _filePath = Directory.GetCurrentDirectory();
-    private bool _fileLoaded;
+    public bool FileLoaded;
     public bool Modified => Buffer.State == Buffer.BufferState.Modified;
     public EventHandler<DocumentEventArgs>? DocEventHandler;
     private readonly DocumentEventArgs _eventArgs = new();
@@ -32,13 +32,19 @@ public class Document
         _eventArgs.EventType = type;
         DocEventHandler?.Invoke(this, _eventArgs);
     }
+    
+    public void SetFileProperties(string path)
+    {
+        _filePath = Path.GetFullPath(path);
+        FileName = Path.GetFileName(_filePath);
+    }
 
-    public bool LoadFile(string path)
+    public void LoadFile(string path)
     {
         if (!Path.Exists(path))
         {
             InvokeEvent(Events.Type.Error, DocumentEvent.FileNotFound, "Failed to load file. Specified file or path does not exist.");
-            return false;
+            return;
         }
 
         SetFileProperties(path);
@@ -47,36 +53,29 @@ public class Document
         if (!loaded)
         {
             InvokeEvent(Events.Type.Error, DocumentEvent.FileTypeError, "Incorrect file type provided. May be a directory.");
-            return false;
+            return;
         }
 
+        FileLoaded = true;
+
         InvokeEvent(Events.Type.Normal, DocumentEvent.FileLoaded, $"File '{FileName}' opened for editing.");
-        
-        return false;
     }
 
-    public void SetFileProperties(string path)
-    {
-        _filePath = Path.GetFullPath(path);
-        FileName = Path.GetFileName(_filePath);
-        _fileLoaded = true;
-    }
 
-    public bool SaveFile()
+    public void SaveFile()
     {
-        if (!_fileLoaded)
+        if (!FileLoaded)
         {
-            return false;
+            return;
         }
         
         bool saved = Buffer.SaveFile(_filePath);
         if (!saved)
         {
             InvokeEvent(Events.Type.Error, DocumentEvent.FileNotFound, "Incorrect file type provided. May be a directory.");
-            return false;
+            return;
         }
-
+        
         InvokeEvent(Events.Type.Normal, DocumentEvent.FileSaved, $"File '{FileName}' has been written to disk.");
-        return true;
     }
 }
