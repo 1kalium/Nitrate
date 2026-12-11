@@ -1,6 +1,6 @@
-﻿using System.CommandLine;
-using System.CommandLine.Invocation;
-using System.CommandLine.Parsing;
+﻿// using System.CommandLine;
+// using System.CommandLine.Invocation;
+// using System.CommandLine.Parsing;
 
 namespace Nitrate;
 
@@ -33,6 +33,14 @@ class Program
         //
         // rootCommand.Parse(args).Invoke();
         //
-        MainSession.StartSession(args);
+        if (args.Length > 1)
+        {
+            if (args.First() == "tui")
+            {
+                MainSession.StartSession(args);
+            }
+        }
+        
+        SimpleModeSession.StartSession(args);
     }
 }

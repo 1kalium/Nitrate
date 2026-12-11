@@ -42,13 +42,10 @@ public static class SimpleModeSession
         SessionSimpleModeClipboard.CBoardEventHandler += OnMessageEvent;
         Doc.DocEventHandler += OnMessageEvent;
 
-        MainLoop();
+        MainLoop();  // There was honestly no need to make the MainLoop public since I could've just put it here lol.
     }
     
-    /// <summary>
-    ///  TODO: more modes will be added in the future, right now only input processign
-    /// </summary>
-    public static void MainLoop()
+    private static void MainLoop()
     {
         while (Running)
         {
