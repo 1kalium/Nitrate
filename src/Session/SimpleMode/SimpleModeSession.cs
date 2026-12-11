@@ -9,12 +9,12 @@ public static class SimpleModeSession
 {
     public static Document Doc;
     public static bool Running = true;
-    public static SimpleModeClipboard SessionSimpleModeClipboard;
+    public static SimpleModeClipboard SessionClipboard;
     public static SimpleModeCommandPrompt CommandPrompt;
     
     public static void StartSession(string[] args)
     {
-        SessionSimpleModeClipboard = new SimpleModeClipboard();
+        SessionClipboard = new SimpleModeClipboard();
         CommandPrompt = new SimpleModeCommandPrompt();
         
         string file = "";
@@ -39,7 +39,7 @@ public static class SimpleModeSession
         // Console.WriteLine("NOTICE: Currently running in simple mode. A full user interface will be added in future builds.\n");
 
         // Assign event handler
-        SessionSimpleModeClipboard.CBoardEventHandler += OnMessageEvent;
+        SessionClipboard.CBoardEventHandler += OnMessageEvent;
         Doc.DocEventHandler += OnMessageEvent;
 
         MainLoop();  // There was honestly no need to make the MainLoop public since I could've just put it here lol.

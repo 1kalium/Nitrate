@@ -128,19 +128,19 @@ public static class SimpleModeCommands
 
     public static void CommandBufferCopy(string[] args)
     {
-        SessionSimpleModeClipboard.Copy(Doc.Buffer.GetCurrentLine());
+        SessionClipboard.Copy(Doc.Buffer.GetCurrentLine());
     }
 
     public static void CommandBufferCut(string[] args)
     {
-        SessionSimpleModeClipboard.Copy(Doc.Buffer.GetCurrentLine());
+        SessionClipboard.Copy(Doc.Buffer.GetCurrentLine());
         Doc.Buffer.EraseLine();
         Doc.Buffer.Delete();
     }
 
     public static void CommandBufferPaste(string[] args)
     {
-        Doc.Buffer.Insert(SessionSimpleModeClipboard.Paste());
+        Doc.Buffer.Insert(SessionClipboard.Paste());
     }
 
     public static void CommandMoveCursorLeft(string[] args)
