@@ -14,25 +14,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        // Argument parsing
-        // TODO: Deal with arguments later, let's just get the main interface up and running
-        // Command simpleMode = new("simple")
-        // {
-        //     Description = "Launches the program in command-line prompt only mode."
-        // };
-        //
-        //
-        // RootCommand rootCommand = new("Simple console text editor written in C#");
-        // rootCommand.Subcommands.Add(simpleMode);
-        //
-        // simpleMode.SetAction(_ =>
-        // {
-        //     SimpleModeSession.StartSession(args);
-        //     Environment.Exit(0);
-        // });
-        //
-        // rootCommand.Parse(args).Invoke();
-        //
+        // TODO: Create a new branch for command line arguments, can't deal with ts rn
         if (args.Length > 1)
         {
             if (args.First() == "tui")
