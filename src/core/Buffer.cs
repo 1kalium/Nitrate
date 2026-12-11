@@ -15,7 +15,6 @@ public class Buffer
     
     private List<string> _buffer;
     public BufferCursor Cursor;
-    private const int MaxDeleteAmount = byte.MaxValue;  // TODO: Do something with this I guess
 
     // Getters and setters
     public BufferState State { get; private set; }
@@ -65,14 +64,14 @@ public class Buffer
         FileStream file;
         try
         {
-            file = File.OpenWrite(path);
+            file = File.Create(path);
         }
         catch (Exception e)
         {
             return false;
         }
         
-        using (var writer = new StreamWriter(file))
+        using (StreamWriter writer = new(file))
         {
             for (int i = 0; i < _buffer.Count - 1; ++i)
             {
