@@ -9,12 +9,12 @@ public static class SimpleModeSession
 {
     public static Document Doc;
     public static bool Running = true;
-    public static Clipboard SessionClipboard;
+    public static SimpleModeClipboard SessionClipboard;
     public static SimpleModeCommandPrompt CommandPrompt;
     
     public static void StartSession(string[] args)
     {
-        SessionClipboard = new Clipboard();
+        SessionClipboard = new SimpleModeClipboard();
         CommandPrompt = new SimpleModeCommandPrompt();
         
         string file = "";
@@ -29,21 +29,23 @@ public static class SimpleModeSession
         
         Doc = file.Length > 0 ? new Document(file) : new Document();
         
+        // Prevent CTRL+C fucking everything up
+        // Console.TreatControlCAsInput = true;
+        
         Console.WriteLine($"{Settings.Version} (simple mode)");
         Console.WriteLine("Welcome!");
         Console.WriteLine("\nNOTICE: You are currently running a very early alpha build of the program. Many essential" +
                           " functions you may expect may be incomplete or buggy. Use at your own discretion");
-        Console.WriteLine("NOTICE: Currently running in simple mode. A full user interface will be added in future builds.\n");
+        // Console.WriteLine("NOTICE: Currently running in simple mode. A full user interface will be added in future builds.\n");
 
         // Assign event handler
         SessionClipboard.CBoardEventHandler += OnMessageEvent;
         Doc.DocEventHandler += OnMessageEvent;
+
+        MainLoop();  // There was honestly no need to make the MainLoop public since I could've just put it here lol.
     }
     
-    /// <summary>
-    ///  TODO: more modes will be added in the future, right now only input processign
-    /// </summary>
-    public static void MainLoop()
+    private static void MainLoop()
     {
         while (Running)
         {

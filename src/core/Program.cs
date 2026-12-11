@@ -11,6 +11,5 @@ class Program
     static void Main(string[] args)
     {
         SimpleModeSession.StartSession(args);
-        SimpleModeSession.MainLoop();
     }
 }
