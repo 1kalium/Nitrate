@@ -265,6 +265,7 @@ public static class SimpleModeCommands
         
         Doc = null;
         Doc = new Document();
+        Doc.DocEventHandler += SimpleModeEvents.OnMessageEvent;
     }
 
     public static void CommandQuit(string[] args)
