@@ -174,7 +174,7 @@ public partial class BufferCursor : ICursor
             {
                 if (token.Index <= X)
                 {
-                    X = Math.Max(0, X - token.Index);
+                    X = Math.Max(0, X - (X - token.Index + 1));
                     break;
                 }
             }
