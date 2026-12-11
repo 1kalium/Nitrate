@@ -30,12 +30,7 @@ public static class SimpleModeSession
         Doc = file.Length > 0 ? new Document(file) : new Document();
         
         // Prevent CTRL+C fucking everything up
-        Console.TreatControlCAsInput = true;
-        
-        // Enable alternate buffer
-        Console.Write("\x1b[?1049h");
-        
-        Console.SetCursorPosition(0, 0);
+        // Console.TreatControlCAsInput = true;
         
         Console.WriteLine($"{Settings.Version} (simple mode)");
         Console.WriteLine("Welcome!");
@@ -48,9 +43,6 @@ public static class SimpleModeSession
         Doc.DocEventHandler += OnMessageEvent;
 
         MainLoop();
-        
-        // Return to regular buffer
-        Console.Write("\x1b[?1049l");
     }
     
     /// <summary>

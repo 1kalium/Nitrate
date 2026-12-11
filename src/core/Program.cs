@@ -15,23 +15,24 @@ class Program
     static void Main(string[] args)
     {
         // Argument parsing
-        Command simpleMode = new("simple")
-        {
-            Description = "Launches the program in command-line prompt only mode."
-        };
-
-        RootCommand rootCommand = new("Simple console text editor written in C#");
-        rootCommand.Subcommands.Add(simpleMode);
-        
-        simpleMode.SetAction(_ =>
-        {
-            SimpleModeSession.StartSession(args);
-            SimpleModeSession.MainLoop();
-            Environment.Exit(0);
-        });
-        
-        rootCommand.Parse(args).Invoke();
-        
+        // TODO: Deal with arguments later, let's just get the main interface up and running
+        // Command simpleMode = new("simple")
+        // {
+        //     Description = "Launches the program in command-line prompt only mode."
+        // };
+        //
+        //
+        // RootCommand rootCommand = new("Simple console text editor written in C#");
+        // rootCommand.Subcommands.Add(simpleMode);
+        //
+        // simpleMode.SetAction(_ =>
+        // {
+        //     SimpleModeSession.StartSession(args);
+        //     Environment.Exit(0);
+        // });
+        //
+        // rootCommand.Parse(args).Invoke();
+        //
         MainSession.StartSession(args);
     }
 }
