@@ -14,7 +14,6 @@ class Program
 {
     static void Main(string[] args)
     {
-        // TODO: Create a new branch for command line arguments, can't deal with ts rn
         if (args.Length > 1)
         {
             if (args.First() == "tui")
