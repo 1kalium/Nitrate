@@ -155,38 +155,44 @@ public partial class BufferCursor : ICursor
     }
 
     // TODO: Make this work
-    public void JumpToPreviousWord(int amount = 0)
+    public void JumpToPreviousWord(int amount = 1)
     {
-        // while (amount > 0 && !IsAtStartOfBuffer())
-        // {
-        //     string line = _buffer.GetLine(Y);
-        //
-        //     while (X >= 0 && Y - 1 > 0 || line == "")
-        //     {
-        //         Left();
-        //         --amount;
-        //         continue;
-        //     }
-        //
-        //     MatchCollection wordTokens = GetWhitespaceTokenFromCurrentPosition(line);
-        //
-        //     foreach (Match token in wordTokens.Reverse())
-        //     {
-        //         if (token.Index <= X)
-        //         {
-        //             X = Math.Max(0, X - token.Length);
-        //             break;
-        //         }
-        //     }
-        //
-        //     --amount;
-        // }
+        while (amount > 0 && !IsAtStartOfBuffer())
+        {
+            string line = _buffer.GetLine(Y);
+
+            if (X == 0 && Y - 1 > 0 || line == "")
+            {
+                Left();
+                --amount;
+                continue;
+            }
+        
+            MatchCollection wordTokens = GetWhitespaceTokenFromCurrentPosition(line, all:true);
+            
+            foreach (Match token in wordTokens.Reverse())
+            {
+                if (token.Index <= X)
+                {
+                    X = Math.Max(0, X - token.Index);
+                    break;
+                }
+            }
+            
+            // Take into consideration for extraneous whitespace at the beginning of a line.
+            while (X <= wordTokens.First().Index && X > 0)
+            {
+                Left();
+            }
+            
+            --amount;
+        }
     }
 
-    private MatchCollection GetWhitespaceTokenFromCurrentPosition(string line)
+    private MatchCollection GetWhitespaceTokenFromCurrentPosition(string line, bool all = false)
     {
         Regex regex = WhitespaceRegex;
-        return regex.Matches(line, X);
+        return !all ? regex.Matches(line, X) : regex.Matches(line);
     }
     
     // Other implementations
