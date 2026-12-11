@@ -33,6 +33,7 @@ public static class SimpleModeCommands
         {new Command("p", "", "Print the editing cursor's position"), CommandPrintEditorCursorPos},
         {new Command("o", "[FILE]", "Open a file for editing"), CommandDocumentOpenFile},
         {new Command("w", "[FILE]", "Save the opened file"), CommandDocumentSaveFile},
+        {new Command("n", "", "Create a new document (does not create a tab at this time)"), CommandDocumentCreate},
         {new Command("q", "'force' or 'f' (quit without saving)", "Quit the program (does not save the file at this time)"), CommandQuit},
         {new Command("!", "", "Show info about file"), CommandDocInfo},
         {new Command("/", "", "List all the lines within the file"), CommandDocPrint},
@@ -247,6 +248,23 @@ public static class SimpleModeCommands
         
         Doc.SetFileProperties(fileName);
         Doc.SaveFile();
+    }
+
+    public static void CommandDocumentCreate(string[] args)
+    {
+        if (Doc.Modified)
+        {
+            bool saveFile = QueryYnInput("File has not yet been saved. Do you want to save it?");
+            if (saveFile)
+            {
+                // Nullify any extraneous arguments
+                args = [];
+                CommandDocumentSaveFile(args);
+            }
+        }
+        
+        Doc = null;
+        Doc = new Document();
     }
 
     public static void CommandQuit(string[] args)
