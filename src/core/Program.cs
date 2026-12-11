@@ -1,8 +1,12 @@
-﻿namespace Nitrate;
+﻿using System.CommandLine;
+using System.CommandLine.Invocation;
+using System.CommandLine.Parsing;
+
+namespace Nitrate;
 
 public static class Settings
 {
-    public const string Version = "Nitrate Text Editor v0.3 - codename Aleph";
+    public const string Version = "Nitrate Text Editor v0.4 - codename Bet";
     public const int ShiftWidth = 4;
 }
 
@@ -10,7 +14,24 @@ class Program
 {
     static void Main(string[] args)
     {
-        SimpleModeSession.StartSession(args);
-        SimpleModeSession.MainLoop();
+        // Argument parsing
+        Command simpleMode = new("simple")
+        {
+            Description = "Launches the program in command-line prompt only mode."
+        };
+
+        RootCommand rootCommand = new("Simple console text editor written in C#");
+        rootCommand.Subcommands.Add(simpleMode);
+        
+        simpleMode.SetAction(_ =>
+        {
+            SimpleModeSession.StartSession(args);
+            SimpleModeSession.MainLoop();
+            Environment.Exit(0);
+        });
+        
+        rootCommand.Parse(args).Invoke();
+        
+        MainSession.StartSession(args);
     }
 }

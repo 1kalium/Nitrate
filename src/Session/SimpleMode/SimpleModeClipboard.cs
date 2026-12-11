@@ -3,13 +3,13 @@ using static Nitrate.Events.ClipboardEvent;
 
 namespace Nitrate;
 
-public class Clipboard
+public class SimpleModeClipboard
 {
     private string _copiedContents = "";
     public event EventHandler<ClipboardEventArgs> CBoardEventHandler;
     private readonly ClipboardEventArgs _eventArgs = new();
 
-    public Clipboard()
+    public SimpleModeClipboard()
     {
     }
 

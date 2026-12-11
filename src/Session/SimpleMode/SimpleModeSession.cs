@@ -9,12 +9,12 @@ public static class SimpleModeSession
 {
     public static Document Doc;
     public static bool Running = true;
-    public static Clipboard SessionClipboard;
+    public static SimpleModeClipboard SessionSimpleModeClipboard;
     public static SimpleModeCommandPrompt CommandPrompt;
     
     public static void StartSession(string[] args)
     {
-        SessionClipboard = new Clipboard();
+        SessionSimpleModeClipboard = new SimpleModeClipboard();
         CommandPrompt = new SimpleModeCommandPrompt();
         
         string file = "";
@@ -29,15 +29,28 @@ public static class SimpleModeSession
         
         Doc = file.Length > 0 ? new Document(file) : new Document();
         
+        // Prevent CTRL+C fucking everything up
+        Console.TreatControlCAsInput = true;
+        
+        // Enable alternate buffer
+        Console.Write("\x1b[?1049h");
+        
+        Console.SetCursorPosition(0, 0);
+        
         Console.WriteLine($"{Settings.Version} (simple mode)");
         Console.WriteLine("Welcome!");
         Console.WriteLine("\nNOTICE: You are currently running a very early alpha build of the program. Many essential" +
                           " functions you may expect may be incomplete or buggy. Use at your own discretion");
-        Console.WriteLine("NOTICE: Currently running in simple mode. A full user interface will be added in future builds.\n");
+        // Console.WriteLine("NOTICE: Currently running in simple mode. A full user interface will be added in future builds.\n");
 
         // Assign event handler
-        SessionClipboard.CBoardEventHandler += OnMessageEvent;
+        SessionSimpleModeClipboard.CBoardEventHandler += OnMessageEvent;
         Doc.DocEventHandler += OnMessageEvent;
+
+        MainLoop();
+        
+        // Return to regular buffer
+        Console.Write("\x1b[?1049l");
     }
     
     /// <summary>
