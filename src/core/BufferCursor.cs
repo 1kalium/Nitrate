@@ -161,7 +161,7 @@ public partial class BufferCursor : ICursor
         {
             string line = _buffer.GetLine(Y);
 
-            if (X == 0 && Y - 1 > 0 || line == "")
+            if (X == 0 && Y - 1 >= 0 || line == "")
             {
                 Left();
                 --amount;

@@ -215,10 +215,10 @@ public static class SimpleModeCommands
 
     public static void CommandPrintEditorCursorPos(string[] args)
     {
-        int x = Doc.Buffer.Cursor.X;
-        int y = Doc.Buffer.Cursor.Y;
+        int x = Doc.Buffer.Cursor.X + 1;
+        int y = Doc.Buffer.Cursor.Y + 1;
         
-        Console.WriteLine($"X: {x}, Y: {y}");
+        Console.WriteLine($"Ln {y}, Col {y}");
     }
 
     public static void CommandDocumentOpenFile(string[] args)

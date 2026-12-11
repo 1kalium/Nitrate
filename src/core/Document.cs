@@ -64,17 +64,14 @@ public class Document
 
     public void SaveFile()
     {
-        if (!FileLoaded)
-        {
-            return;
-        }
-        
         bool saved = Buffer.SaveFile(_filePath);
         if (!saved)
         {
             InvokeEvent(Events.Type.Error, DocumentEvent.FileNotFound, "Incorrect file type provided. May be a directory.");
             return;
         }
+
+        FileLoaded = true;
         
         InvokeEvent(Events.Type.Normal, DocumentEvent.FileSaved, $"File '{FileName}' has been written to disk.");
     }
