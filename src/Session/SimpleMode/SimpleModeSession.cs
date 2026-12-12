@@ -36,7 +36,7 @@ public static class SimpleModeSession
         Console.WriteLine("Welcome!");
         Console.WriteLine("\nNOTICE: You are currently running a very early alpha build of the program. Many essential" +
                           " functions you may expect may be incomplete or buggy. Use at your own discretion");
-        // Console.WriteLine("NOTICE: Currently running in simple mode. A full user interface will be added in future builds.\n");
+        Console.WriteLine("NOTICE: Currently running in simple mode. A full user interface will be added in future builds.\n");
 
         // Assign event handler
         SessionClipboard.CBoardEventHandler += OnMessageEvent;
