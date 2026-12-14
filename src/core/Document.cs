@@ -9,8 +9,9 @@ namespace Nitrate;
 public class Document
 {
     public readonly Buffer Buffer = new();
-    public string FileName = "Untitled";
-    private string _filePath = Directory.GetCurrentDirectory();
+    public FileInfo Info { get; internal set; }
+    // public string FileName = "Untitled";
+    // private string _filePath = Directory.GetCurrentDirectory();
     public bool FileLoaded;
     public bool Modified => Buffer.State == Buffer.BufferState.Modified;
     public EventHandler<DocumentEventArgs>? DocEventHandler;
@@ -18,9 +19,10 @@ public class Document
     
     public Document()
     {
+        Info = new FileInfo("Untitled");
     }
     
-    public Document(string path)
+    public Document(string path) : base()
     {
         LoadFile(path);
     }
@@ -33,12 +35,6 @@ public class Document
         DocEventHandler?.Invoke(this, _eventArgs);
     }
     
-    public void SetFileProperties(string path)
-    {
-        _filePath = Path.GetFullPath(path);
-        FileName = Path.GetFileName(_filePath);
-    }
-
     public void LoadFile(string path)
     {
         if (!Path.Exists(path))
@@ -47,9 +43,10 @@ public class Document
             return;
         }
 
-        SetFileProperties(path);
+        Info = new FileInfo(path);
         
-        bool loaded = Buffer.LoadFile(_filePath);
+        bool loaded = Buffer.LoadFile(Info.FullName);
+        
         if (!loaded)
         {
             InvokeEvent(Events.Type.Error, DocumentEvent.FileTypeError, "Incorrect file type provided. May be a directory.");
@@ -58,13 +55,16 @@ public class Document
 
         FileLoaded = true;
 
-        InvokeEvent(Events.Type.Normal, DocumentEvent.FileLoaded, $"File '{FileName}' opened for editing.");
+        InvokeEvent(Events.Type.Normal, DocumentEvent.FileLoaded, $"File '{Info.Name}' opened for editing.");
     }
 
-
-    public void SaveFile()
+    public void SaveFile(string? path = null)
     {
-        bool saved = Buffer.SaveFile(_filePath);
+        if (path != null)
+            Info = new FileInfo(path);
+        
+        bool saved = Buffer.SaveFile(Info.FullName);
+        
         if (!saved)
         {
             InvokeEvent(Events.Type.Error, DocumentEvent.FileNotFound, "Incorrect file type provided. May be a directory.");
@@ -73,6 +73,21 @@ public class Document
 
         FileLoaded = true;
         
-        InvokeEvent(Events.Type.Normal, DocumentEvent.FileSaved, $"File '{FileName}' has been written to disk.");
+        InvokeEvent(Events.Type.Normal, DocumentEvent.FileSaved, $"File '{Info.Name}' has been written to disk.");
+    }
+
+    public string GetBufferState()
+    {
+        switch (Buffer.State)
+        {
+            case Buffer.BufferState.Normal:
+                return "";
+            case Buffer.BufferState.Modified:
+                return "(modified)";
+            case Buffer.BufferState.Saved:
+                return "(saved)";
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
     }
 }

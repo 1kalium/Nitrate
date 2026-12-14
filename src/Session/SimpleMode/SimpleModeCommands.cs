@@ -234,7 +234,7 @@ public static class SimpleModeCommands
         else if (!Doc.FileLoaded)
             fileName = QueryInput("Enter a name for the new file: ");
         else
-            fileName = Doc.FileName;
+            fileName = Doc.Info.Name;
         
         // Overwrite file option
         if (File.Exists(fileName) && !Doc.FileLoaded)
@@ -243,8 +243,7 @@ public static class SimpleModeCommands
             if (!overwrite) return;
         }
         
-        Doc.SetFileProperties(fileName);
-        Doc.SaveFile();
+        Doc.SaveFile(fileName);
     }
 
     public static void CommandDocumentCreate(string[] args)
@@ -287,7 +286,7 @@ public static class SimpleModeCommands
     
     public static void CommandDocInfo(string[] args)
     {
-        Console.WriteLine($"\"{Doc.FileName}\"");
+        Console.WriteLine($"\"{Doc.Info.Name}\"");
         Console.WriteLine($"Len: {Doc.Buffer.LineCount}");
         
         string status = Doc.Modified ? "Modified" : "Open";
@@ -302,7 +301,7 @@ public static class SimpleModeCommands
         const int headingPadding = 2;
         /* The amount of space taken up from the file name, and padding to the sides, to match the bottom bar's width.
         with the header.*/
-        int headingSpaceTaken = headingBarWidth * 2 + headingPadding * 2 + Doc.FileName.Length;
+        int headingSpaceTaken = headingBarWidth * 2 + headingPadding * 2 + Doc.Info.Name.Length;
 
         
         // Print top header
@@ -310,7 +309,7 @@ public static class SimpleModeCommands
         
         Console.Write(new string('=', headingBarWidth));
         Console.Write(new string(' ', headingPadding));
-        Console.Write(Doc.FileName);
+        Console.Write(Doc.Info.Name);
         Console.Write(new string(' ', headingPadding));
         Console.Write(new string('=', headingBarWidth));
 
