@@ -22,7 +22,7 @@ public class Document
         Info = new FileInfo("Untitled");
     }
     
-    public Document(string path) : base()
+    public Document(string path)
     {
         LoadFile(path);
     }
