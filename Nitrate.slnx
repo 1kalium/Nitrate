@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="../NitrateTests/NitrateTests.csproj" />
+  <Project Path="../TermGUITest/TermGUITest.csproj" />
   <Project Path="Nitrate.csproj" />
 </Solution>

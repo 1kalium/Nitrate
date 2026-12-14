@@ -146,71 +146,71 @@ public static class SimpleModeCommands
     public static void CommandMoveCursorLeft(string[] args)
     {
         if (args.Length > 0)
-            Doc.Buffer.Cursor.Left(CommandPrompt.ParseInt(args.First()));
+            Doc.Buffer.Position.Left(CommandPrompt.ParseInt(args.First()));
         else
-            Doc.Buffer.Cursor.Left();
+            Doc.Buffer.Position.Left();
     }
     
     public static void CommandMoveCursorRight(string[] args)
     {
         if (args.Length > 0)
-            Doc.Buffer.Cursor.Right(CommandPrompt.ParseInt(args.First()));
+            Doc.Buffer.Position.Right(CommandPrompt.ParseInt(args.First()));
         else
-            Doc.Buffer.Cursor.Right();
+            Doc.Buffer.Position.Right();
     }
     
     public static void CommandMoveCursorUp(string[] args)
     {
         if (args.Length > 0)
-            Doc.Buffer.Cursor.Up(CommandPrompt.ParseInt(args.First()));
+            Doc.Buffer.Position.Up(CommandPrompt.ParseInt(args.First()));
         else
-            Doc.Buffer.Cursor.Up();
+            Doc.Buffer.Position.Up();
     }
     
     public static void CommandMoveCursorDown(string[] args)
     {
         if (args.Length > 0)
-            Doc.Buffer.Cursor.Down(CommandPrompt.ParseInt(args.First()));
+            Doc.Buffer.Position.Down(CommandPrompt.ParseInt(args.First()));
         else
-            Doc.Buffer.Cursor.Down();
+            Doc.Buffer.Position.Down();
     }
 
     public static void CommandMoveCursorLeftWords(string[] args)
     {
         if (args.Length > 0)
-            Doc.Buffer.Cursor.JumpToPreviousWord(CommandPrompt.ParseInt(args.First()));
+            Doc.Buffer.Position.JumpToPreviousWord(CommandPrompt.ParseInt(args.First()));
         else
-            Doc.Buffer.Cursor.JumpToPreviousWord();
+            Doc.Buffer.Position.JumpToPreviousWord();
     }
 
     public static void CommandMoveCursorRightWords(string[] args)
     {
         if (args.Length > 0)
-            Doc.Buffer.Cursor.JumpToNextWord(CommandPrompt.ParseInt(args.First()));
+            Doc.Buffer.Position.JumpToNextWord(CommandPrompt.ParseInt(args.First()));
         else
-            Doc.Buffer.Cursor.JumpToNextWord();
+            Doc.Buffer.Position.JumpToNextWord();
     }
 
     public static void CommandMoveCursorEnd(string[] args)
     {
-        Doc.Buffer.Cursor.End();
+        Doc.Buffer.Position.End();
     }
     
     public static void CommandMoveCursorHome(string[] args)
     {
-        Doc.Buffer.Cursor.Home();
+        Doc.Buffer.Position.Home();
     }
 
     public static void CommandMoveCursorToLine(string[] args)
     {
         if (args.Length > 0)
         {
-            Doc.Buffer.Cursor.GotoLine(CommandPrompt.ParseInt(args.First()));
+            Doc.Buffer.Position.GotoLine(CommandPrompt.ParseInt(args.First()));
             return;
         }
        
         int lineNumber = QueryIntegerInput("Enter line number to go to", true);
-        Doc.Buffer.Cursor.GotoLine(lineNumber);
+        Doc.Buffer.Position.GotoLine(lineNumber);
     }
 
     public static void CommandPrintEditorCursorPos(string[] args)

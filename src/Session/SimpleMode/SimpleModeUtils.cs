@@ -20,7 +20,7 @@ public static class SimpleModeUtils
     {
         string line = Doc.Buffer.GetLine(y);
 
-        int posX = Doc.Buffer.Cursor.X;
+        int posX = Doc.Buffer.Position.X;
         
         Console.Write($" {y + 1,-4} |");
 

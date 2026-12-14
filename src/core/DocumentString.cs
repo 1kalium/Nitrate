@@ -22,7 +22,8 @@ public class DocumentString
 
     public string GetBufferPosition(bool truePos = false)
     {
-        int percentage = _doc.Buffer.Cursor.Y / _doc.Buffer.LineCount * 100;
-        return $"Ln {_doc.Buffer.Cursor.Y + 1} / Col {_doc.Buffer.Cursor.X} / {percentage}%";
+        int percentage = _doc.Buffer.Position.Y / _doc.Buffer.LineCount * 100;
+        int offset = Convert.ToInt32(truePos);  // true would mean line 0 would be displayed as line 1, and vice versa.
+        return $"Ln {_doc.Buffer.Position.Y + offset} / Col {_doc.Buffer.Position.X + offset} / {percentage}%";
     }
 }
