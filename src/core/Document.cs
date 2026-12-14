@@ -9,9 +9,8 @@ namespace Nitrate;
 public class Document
 {
     public readonly Buffer Buffer = new();
-    public FileInfo Info { get; internal set; }
-    // public string FileName = "Untitled";
-    // private string _filePath = Directory.GetCurrentDirectory();
+    public FileInfo Info { get; private set; }
+    public readonly DocumentString String;
     public bool FileLoaded;
     public bool Modified => Buffer.State == Buffer.BufferState.Modified;
     public EventHandler<DocumentEventArgs>? DocEventHandler;
@@ -20,6 +19,7 @@ public class Document
     public Document()
     {
         Info = new FileInfo("Untitled");
+        String = new DocumentString(this);
     }
     
     public Document(string path)

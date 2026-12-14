@@ -19,7 +19,7 @@ public class Buffer
     // Getters and setters
     public BufferState State { get; private set; }
     public int LineCount => _buffer.Count;
-
+    
     // Constructor
     public Buffer()
     {

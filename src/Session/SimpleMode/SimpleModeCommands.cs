@@ -215,7 +215,7 @@ public static class SimpleModeCommands
 
     public static void CommandPrintEditorCursorPos(string[] args)
     {
-        Console.WriteLine($"Ln {Doc.Buffer.Cursor.Y + 1}, Col {Doc.Buffer.Cursor.X}");
+        Console.WriteLine(Doc.String.GetBufferPosition());
     }
 
     public static void CommandDocumentOpenFile(string[] args)
@@ -286,11 +286,8 @@ public static class SimpleModeCommands
     
     public static void CommandDocInfo(string[] args)
     {
-        Console.WriteLine($"\"{Doc.Info.Name}\"");
+        Console.WriteLine($"\"{Doc.Info.Name}\" {Doc.String.GetBufferState()}");
         Console.WriteLine($"Len: {Doc.Buffer.LineCount}");
-        
-        string status = Doc.Modified ? "Modified" : "Open";
-        Console.WriteLine($"Status: {status}");
     }
 
     public static void CommandDocPrint(string[] args)
