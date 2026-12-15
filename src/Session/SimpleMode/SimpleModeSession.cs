@@ -16,17 +16,8 @@ public static class SimpleModeSession
     {
         SessionClipboard = new SimpleModeClipboard();
         CommandPrompt = new SimpleModeCommandPrompt();
-        
-        string file = "";
-        
-        if (args.Length > 0)
-        {
-            // Assume the last argument provided is the file provided to edit.
-            string getFile = args.Last();
-            if (Path.Exists(getFile))
-                file = getFile;
-        }
-        
+
+        string file = Document.GetFileNameFromArgs(args);
         Doc = file.Length > 0 ? new Document(file) : new Document();
         
         // Prevent CTRL+C fucking everything up

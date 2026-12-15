@@ -58,6 +58,19 @@ public class Document
         InvokeEvent(Events.Type.Normal, DocumentEvent.FileLoaded, $"File '{Info.Name}' opened for editing.");
     }
 
+    public static string GetFileNameFromArgs(string[] args)
+    {
+        if (args.Length > 0)
+        {
+            // Assume the last argument provided is the file provided to edit.
+            string getFile = args.Last();
+            if (Path.Exists(getFile))
+                return getFile;
+        }
+
+        return "";
+    }
+
     public void SaveFile(string? path = null)
     {
         if (path != null)
