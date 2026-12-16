@@ -1,4 +1,6 @@
-﻿namespace Nitrate;
+﻿using Nitrate.Main;
+
+namespace Nitrate;
 
 public static class Settings
 {
@@ -10,6 +12,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        SimpleModeSession.StartSession(args);
+        // SimpleModeSession.StartSession(args);
+        MainSession.StartSession(args);
     }
 }
