@@ -17,19 +17,17 @@ public static class MainSession
         Doc = file.Length > 0 ? new Document(file) : new Document();
         
         // Cursor should be invisible by default to prevent flickering during drawing
-        Console.CursorVisible = false;
         
         MainWindow topLevel = new()
         {
             Y = 1,
             Width = Console.WindowWidth,
-            Height = Console.WindowHeight - 5
+            Height = Console.WindowHeight - 2
         };
         
-        topLevel.SetColorAttr(ANSI.ColorFG.Magenta, ANSI.ColorBG.BrightBlack);
-
         BarTest bar1 = new() { Text = Settings.Version };
-        BarTest bar2 = new() { Y = Console.WindowHeight - 1 };
+        BarTest bar2 = new() { Text = "NOTE: Currently, the program in TUI mode is completely unusable. Make no attempt to use it.", Y = Console.WindowHeight - 1 };
+        bar2.SetColorAttr(ANSI.ColorFG.BrightRed, ANSI.ColorBG.Black);
         
         WindowStack.Push(topLevel);
         WindowStack.Push(bar1);
@@ -49,17 +47,18 @@ public static class MainSession
             
             // Handle Drawing here
             
-            // Taken from Terminal.GUI
-            // Layout - Views that need layout are measured and positioned (LayoutSubviews() is called)
+            /* Following steps are taken from Terminal.GUI */
+            
             // Draw - Views that need drawing update the driver's back buffer (Draw() is called)
-            // Write - The driver writes changed portions of the back buffer to the actual terminal
-            // Cursor - The driver ensures the cursor is positioned correctly with appropriate visibility 
             RefreshScreen();
+            
+            // Cursor - The driver ensures the cursor is positioned correctly with appropriate visibility 
         }
     }
 
     private static void RefreshScreen()
     {
+        
         bool drawn = false;
         
         // Render from the bottom up so we don't obscure items on the top of the stack
@@ -67,13 +66,17 @@ public static class MainSession
         {
             if (window.NeedsDraw)
             {
+                Console.CursorVisible = false;
                 Console.SetCursorPosition(0, 0);
                 window.Render();
                 drawn = true;
             }
         }
-        
+
         if (drawn)
+        {
             ScrBuffer.Flush();
+            Console.CursorVisible = true;
+        }
     }
 }

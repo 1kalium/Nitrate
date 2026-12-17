@@ -5,11 +5,11 @@ namespace Nitrate.Main;
 public class DisplayBuffer
 {
     private StringBuilder _buffer = new();
-    private bool _debug = true;
+    private bool _useConsoleWrite = false;
 
     public void Append(string s)
     {
-        if (_debug)
+        if (_useConsoleWrite)
             Console.Write(s);
         else
             _buffer.Append(s);
@@ -17,7 +17,7 @@ public class DisplayBuffer
     
     public void Append(char c)
     {
-        if (_debug)
+        if (_useConsoleWrite)
             Console.Write(c);
         else
             _buffer.Append(c);
@@ -25,7 +25,7 @@ public class DisplayBuffer
 
     public void AppendEmpty()
     {
-        if (_debug)
+        if (_useConsoleWrite)
             Console.WriteLine();
         else
             _buffer.Append('\n');
@@ -33,8 +33,8 @@ public class DisplayBuffer
 
     public void Flush()
     {
-        if (_debug) return;
-        Console.WriteLine(_buffer.ToString());
+        if (_useConsoleWrite) return;
+        Console.Write(_buffer.ToString());
         _buffer.Clear();
     }
 }

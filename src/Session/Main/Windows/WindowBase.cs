@@ -27,7 +27,6 @@ public abstract class WindowBase
             ScrBuffer.Append(ANSI.EraseLine());
             
             WriteColorToDispBuffer();
-            
 
             for (int row = 0; row < Width; ++row)
             {

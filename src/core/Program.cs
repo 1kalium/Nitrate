@@ -4,7 +4,7 @@ namespace Nitrate;
 
 public static class Settings
 {
-    public const string Version = "Nitrate Text Editor v0.4 - codename Bet";
+    public const string Version = "Nitrate Text Editor 0.4 (codename: Bet)";
     public const int ShiftWidth = 4;
 }
 
