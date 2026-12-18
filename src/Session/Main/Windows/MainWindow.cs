@@ -9,16 +9,9 @@ public class MainWindow : WindowBase
 {
     public MainWindow()
     {
-        // BarTest barTest = new();
-        //
-        // Label testLabel = new()
-        // {
-        //     Text = "Hello, world!"
-        // };
-        //
-        // barTest.AddSubWindow(testLabel);
-        Text = "Hello, world!";
-
-        // AddSubWindow(barTest);
+        BarTest topBar = new() { Text = Settings.Version };
+        BarTest bottomBar = new() { Text = "Untitled.txt (placeholder)", Y = Console.WindowHeight - 1 };
+        
+        AddSubWindow(topBar, bottomBar);
     }
 }

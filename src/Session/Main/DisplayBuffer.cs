@@ -5,7 +5,7 @@ namespace Nitrate.Main;
 public class DisplayBuffer
 {
     private StringBuilder _buffer = new();
-    private bool _useConsoleWrite = false;
+    private bool _useConsoleWrite = true;
 
     public void Append(string s)
     {

@@ -1,4 +1,6 @@
-﻿namespace Nitrate.Main;
+﻿using Nitrate.Session.Main;
+
+namespace Nitrate.Main;
 
 using static MainSession;
 
@@ -14,10 +16,17 @@ public abstract class WindowBase
     public bool NeedsDraw = true;
     private ANSI.ColorFG _colorForeground = ANSI.ColorFG.White;
     private ANSI.ColorBG _colorBackground = ANSI.ColorBG.Black;
-    private readonly Stack<WindowBase> _subWindowStack = new();
-    public IEnumerable<WindowBase> SubWindows => _subWindowStack;
-
+    public List<WindowBase> SubWindows { get; private set; } = new();
+    
     public event EventHandler? TextChanged;
+
+    public WindowBase()
+    {
+    }
+    
+    /* Event handling */
+    
+    /* Drawing functions */
 
     public void Render()
     {
@@ -30,30 +39,43 @@ public abstract class WindowBase
 
             for (int row = 0; row < Width; ++row)
             {
-                
                 // Print text only on the first line
                 if (line == 0 && row < Math.Min(Text.Length, Width))
                     ScrBuffer.Append(Text[row]);
                 else
                     ScrBuffer.Append(' ');
-                
             }
+            
             if (line < Height - 1)
                 ScrBuffer.AppendEmpty();
+            
             ScrBuffer.Append(ANSI.ResetConsoleColor());;
         }
 
         NeedsDraw = false;
+        
+        RenderSubWindows(this);
+    }
+
+    private void RenderSubWindows(WindowBase window)
+    {
+        // Base case
+        if (window.SubWindows.Count == 0) return;
+
+        foreach (WindowBase subwindow in window.SubWindows)
+        {
+            subwindow.Render();
+        }
     }
     
     /* Subview management */
-    // public void AddSubWindow(params WindowBase[] windows)
-    // {
-    //     foreach (WindowBase window in windows)
-    //     {
-    //         _subWindowStack.Push(window);
-    //     }
-    // }
+    public void AddSubWindow(params WindowBase[] windows)
+    {
+        foreach (WindowBase window in windows)
+        {
+            SubWindows.Add(window);
+        }
+    }
     
     /* ATTRIBUTES */
     

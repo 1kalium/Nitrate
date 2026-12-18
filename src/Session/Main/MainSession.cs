@@ -20,18 +20,11 @@ public static class MainSession
         
         MainWindow topLevel = new()
         {
-            Y = 1,
             Width = Console.WindowWidth,
-            Height = Console.WindowHeight - 2
+            Height = Console.WindowHeight - 1
         };
         
-        BarTest bar1 = new() { Text = Settings.Version };
-        BarTest bar2 = new() { Text = "NOTE: Currently, the program in TUI mode is completely unusable. Make no attempt to use it.", Y = Console.WindowHeight - 1 };
-        bar2.SetColorAttr(ANSI.ColorFG.BrightRed, ANSI.ColorBG.Black);
-        
         WindowStack.Push(topLevel);
-        WindowStack.Push(bar1);
-        WindowStack.Push(bar2);
 
         // InputHandler.KeyPressed += OnKeyPressed;
         
@@ -58,8 +51,10 @@ public static class MainSession
 
     private static void RefreshScreen()
     {
-        
         bool drawn = false;
+
+        // if (HasWindowSizeChanged())
+        //     drawn = true;
         
         // Render from the bottom up so we don't obscure items on the top of the stack
         foreach (WindowBase window in WindowStack.Reverse())
@@ -73,10 +68,23 @@ public static class MainSession
             }
         }
 
-        if (drawn)
+        if (!drawn)
         {
             ScrBuffer.Flush();
             Console.CursorVisible = true;
         }
     }
+
+    // private static bool HasWindowSizeChanged()
+    // {
+    //     if (PreviousWindowWidth != Console.WindowWidth || PreviousWindowHeight != Console.WindowHeight)
+    //     {
+    //         PreviousWindowWidth = Console.WindowWidth;
+    //         PreviousWindowHeight = Console.WindowHeight;
+    //         WindowSizeChanged?.Invoke(typeof(MainSession), EventArgs.Empty);
+    //         return true;
+    //     }
+    //
+    //     return false;
+    // }
 }
