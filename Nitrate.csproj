@@ -7,4 +7,12 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <PackageReference Include="Terminal.Gui" Version="2.6.1-develop.35" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="src\Session\Main\Windows\Components\" />
+    </ItemGroup>
+
 </Project>
