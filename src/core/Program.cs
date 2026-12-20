@@ -1,10 +1,11 @@
-﻿using Nitrate.Main;
-
-namespace Nitrate;
+﻿namespace Nitrate;
 
 public static class Settings
 {
     public const string Version = "Nitrate Text Editor 0.4 (codename: Bet)";
+    public const string Banner = "You are currently running a very early beta build of the program. " +
+                                 "Many essential functions you may expect within a regular text editor may be incomplete, buggy or entirely absent. Use at your own discretion. " +
+                                 "We are not held liable for possible unintended data manipulation or data loss side-effects";
     public const int ShiftWidth = 4;
 }
 
@@ -12,14 +13,6 @@ class Program
 {
     static void Main(string[] args)
     {
-        /* Temporary, haphazard CLI arguments checking. Allows for switching between both modes.
-         TODO: Use System.CommandLine for the full v0.4 for a much more robust system. */
-        if (args.Length > 1)
-        {
-            if (args.First().ToLower() == "tui")
-                MainSession.StartSession(args);
-            return;
-        }
         SimpleModeSession.StartSession(args);
     }
 }
