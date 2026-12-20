@@ -40,12 +40,11 @@ public abstract partial class Window
     
     public Window()
     {
-        SuperWindowChanged += OnSuperWindowChanged;
     }
     
     /* Drawing functions */
 
-    public void Render()
+    public void Render(bool renderSubWindows = true)
     {
         // If Superview is null, we assume this is the toplevel window. In that case, render any subviews
         if (SuperWindow == null)
@@ -58,7 +57,6 @@ public abstract partial class Window
         for (int line = 0; line < Height; ++line)
         {
             ScrBuffer.Append(ANSI.SetCursorPos(Y + line, X));
-            ScrBuffer.Append(ANSI.EraseLine());
             
             WriteColorToDispBuffer();
 
@@ -76,10 +74,11 @@ public abstract partial class Window
             
             ScrBuffer.Append(ANSI.ResetConsoleColor());;
         }
-
-        NeedsDraw = false;
         
-        RenderSubWindows(this);
+        NeedsDraw = false;
+
+        if (renderSubWindows)
+            RenderSubWindows(this);
     }
 
     private void RenderSubWindows(Window window)
@@ -119,6 +118,9 @@ public abstract partial class Window
         ColorBackground = background;
     }
 
+    /// <summary>
+    /// Reset the color attributes back to the default white/black configuration
+    /// </summary>
     public void ResetColorAttr()
     {
         ColorForeground = ANSI.ColorFG.White;

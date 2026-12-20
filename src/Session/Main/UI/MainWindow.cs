@@ -3,7 +3,8 @@
 namespace Nitrate.Main;
 
 /// <summary>
-/// Main window serves as the main display for content such as menu bars and the editor itself.
+/// Main window serves as a representation for the top level window within the program. This is where basic UI
+/// Elements are set up.
 /// </summary>
 public class MainWindow : Window
 {
@@ -19,9 +20,12 @@ public class MainWindow : Window
         
         // BarTest bottomBar = new();
 
-        BarTest testBar = new();
-        testBar.AddSubWindow(new Label { X = 1, Y = 1, Height = 10, Text = "Hello, world!" });
+        Bar bar = new();
+        bar.AddSubWindow(new Label { X = 1, Text = "This is a label object" });
+
+        string text2 = "This is also a label object, you have no idea how long ts took me to get right";
+        bar.AddSubWindow(new Label { X = Console.WindowWidth - text2.Length, Text = text2 });
         
-        AddSubWindow(testBar);
+        AddSubWindow(bar);
     }
 }

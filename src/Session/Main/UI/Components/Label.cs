@@ -7,6 +7,7 @@ public class Label : Window
     public Label()
     {
         TextChanged += OnTextChanged;
+        SuperWindowChanged += OnSuperWindowChanged;
     }
 
     protected override void OnTextChanged(object? sender, EventArgs e)

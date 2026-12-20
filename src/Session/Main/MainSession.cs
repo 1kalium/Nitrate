@@ -49,7 +49,11 @@ public static class MainSession
             // Cursor - The driver ensures the cursor is positioned correctly with appropriate visibility 
         }
     }
-
+    
+    /// <summary>
+    /// Recursively search through all windows and subwindows and enqueue any outstanding windows
+    /// that need to be redrawn.
+    /// </summary>
     private static void _checkSubWindowsNeedDrawing(Window window)
     {
         if (window.SubWindows.Count == 0) return;
@@ -68,6 +72,9 @@ public static class MainSession
     {
         bool drawn = false;
     
+        /* TODO: Implement window size reactivity... somehow
+        This will require the top-level window's width and height to also be responsive. Implement
+        something like Terminal.GUI's Dim.Fill() or something. */
         // if (HasWindowSizeChanged())
         //     drawn = true;
         
@@ -78,12 +85,17 @@ public static class MainSession
         }
 
         // Render any collected windows
-        foreach (Window window in _windowRenderQueue)
+        if (_windowRenderQueue.Count > 0)
         {
+            ScrBuffer.Append(ANSI.EraseScreen());
             Console.CursorVisible = false;
-            Console.SetCursorPosition(0, 0);
-            window.Render();
-            drawn = true;
+            
+            foreach (Window window in _windowRenderQueue)
+            {
+                Console.SetCursorPosition(window.X, window.Y);
+                window.Render(false);
+                drawn = true;
+            }
         }
 
         if (!drawn) return;

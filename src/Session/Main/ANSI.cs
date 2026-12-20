@@ -61,6 +61,11 @@ public static class ANSI
     {
         return "\x1b[K";
     }
+    
+    public static string EraseScreen()
+    {
+        return "\x1b[2J";
+    }
 
     public static string SetCursorPos(int y, int x)
     {

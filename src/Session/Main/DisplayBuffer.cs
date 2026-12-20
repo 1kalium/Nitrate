@@ -5,7 +5,7 @@ namespace Nitrate.Main;
 public class DisplayBuffer
 {
     private StringBuilder _buffer = new();
-    private bool _useConsoleWrite = false;
+    private bool _useConsoleWrite = true;
 
     public void Append(string s)
     {
@@ -37,9 +37,4 @@ public class DisplayBuffer
         Console.Write(_buffer.ToString());
         _buffer.Clear();
     }
-}
-
-public class DrawEventArgs : EventArgs
-{
-    public Window window;
 }

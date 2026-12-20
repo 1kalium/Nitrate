@@ -2,9 +2,9 @@
 
 using static MainSession;
 
-public class BarTest : Window
+public class Bar : Window
 {
-    public BarTest()
+    public Bar()
     {
         // Set inherent attributes
         Height = 1;
