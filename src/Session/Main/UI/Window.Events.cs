@@ -19,6 +19,7 @@ public abstract partial class Window
 
     protected virtual void OnTextChanged(object? sender, EventArgs e)
     {
+        SetNeedsDraw();
     }
 
     /// <summary>

@@ -1,10 +1,12 @@
 ﻿using Nitrate.Main.Components;
+using Nitrate.Session.Main;
 
 namespace Nitrate.Main;
 
 public static class MainSession
 {
     public static Document Doc;
+    public static Editor EditorPane = new();
     public static DisplayBuffer ScrBuffer = new();
     public static Stack<Window> WindowStack = new();
     public static Window TopWindow => WindowStack.Peek();

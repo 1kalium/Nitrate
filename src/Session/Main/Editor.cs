@@ -2,9 +2,11 @@
 
 namespace Nitrate.Session.Main;
 
-public class EditorPane : Window
+using static MainSession;
+
+public class Editor : Window
 {
-    public EditorPane()
+    public Editor()
     {
         X = 0;
         Y = 1;
@@ -15,13 +17,12 @@ public class EditorPane : Window
         TextChanged += OnTextChanged;
     }
 
+    private void UpdateText()
+    {
+    }
+
     protected override void OnKeyPressed(object? sender, InputHandler.InputEventArgs e)
     {
         Text += e.KeyInfo.KeyChar;
-    }
-
-    protected override void OnTextChanged(object? sender, EventArgs e)
-    {
-        SetNeedsDraw();
     }
 }

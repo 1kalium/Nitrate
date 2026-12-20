@@ -11,20 +11,29 @@ public class MainWindow : Window
 {
     public MainWindow()
     {
-        Bar topbar = new();
-        topbar.AddSubWindow(new Label { X = 1, Text = Settings.Version });
-
-        string text2 = "Ln x / Col x / 100%";
-        topbar.AddSubWindow(new Label { X = Console.WindowWidth - text2.Length - 1, Text = text2 });
-
-        Bar bottomBar = new() { Y = Console.WindowHeight - 1 };
-        bottomBar.AddSubWindow(new Label { X = 1, Y = bottomBar.Y, Text = "Untitled (placeholder)" });
-        
-        string bottomText2 = "FileSize: 69,420 Bytes";
-        bottomBar.AddSubWindow(new Label { X = Console.WindowWidth - bottomText2.Length - 1, Y = bottomBar.Y, Text = bottomText2 });
-
-        EditorPane editor = new();
-        
-        AddSubWindow(topbar, editor, bottomBar);
+        Bar testWindow = new()
+        {
+            X = 1,
+            Y = 1,
+            Height = 5,
+            Width = 10,
+            Text = "Hello\nworld!",
+        };
+        testWindow.SetColorAttr(ANSI.ColorFG.BrightWhite, ANSI.ColorBG.Blue);
+        AddSubWindow(testWindow);
+        // Bar topbar = new();
+        // topbar.AddSubWindow(new Label { X = 1, Text = Settings.Version });
+        //
+        // string text2 = "Ln x / Col x / 100%";
+        // topbar.AddSubWindow(new Label { X = Console.WindowWidth - text2.Length - 1, Text = text2 });
+        //
+        // Bar bottomBar = new() { Y = Console.WindowHeight - 1 };
+        // bottomBar.AddSubWindow(new Label { X = 1, Y = bottomBar.Y, Text = "Untitled (placeholder)" });
+        //
+        // string bottomText2 = "FileSize: 69,420 Bytes";
+        // bottomBar.AddSubWindow(new Label { X = Console.WindowWidth - bottomText2.Length - 1, Y = bottomBar.Y, Text = bottomText2 });
+        // EditorTopBar topBar = new();
+        //
+        // AddSubWindow(topBar, MainSession.EditorPane);
     }
 }

@@ -11,6 +11,7 @@ public static class Settings
                                  "We are not held liable for possible unintended data manipulation or data loss side-effects";
     public const int ShiftWidth = 4;
     public static bool ReadBanner = false;
+    public static bool SkipBanner = true;  // <-- NOTE: Disable this during release!!!
 }
 
 
@@ -18,6 +19,12 @@ class Program
 {
     static void Main(string[] args)
     {
+        if (Settings.SkipBanner)
+        {
+            MainSession.StartSession(args);
+            return;
+        }
+        
         if (args.Length > 1 && args.First() == "tui")
         {
             if (DisplayTUIModeWarning())
