@@ -24,7 +24,7 @@ public static class SimpleModeSession
         // Console.TreatControlCAsInput = true;
         
         Console.WriteLine($"{Settings.Version} (simple mode)");
-        Console.WriteLine("Welcome!");
+        Console.WriteLine("Welcome!\n");
         Console.WriteLine($"NOTICE: {Settings.Banner}\n");
 
         // Assign event handler

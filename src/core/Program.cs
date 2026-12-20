@@ -1,4 +1,7 @@
-﻿namespace Nitrate;
+﻿using Nitrate.Main;
+using Type = Nitrate.Events.Type;
+
+namespace Nitrate;
 
 public static class Settings
 {
@@ -9,10 +12,24 @@ public static class Settings
     public const int ShiftWidth = 4;
 }
 
+
 class Program
 {
     static void Main(string[] args)
     {
+        if (args.Length > 1 && args.First() == "tui")
+        {
+            if (DisplayTUIModeWarning())
+                MainSession.StartSession(args);
+            else
+                SimpleModeUtils.Message("Continuing in Simple Mode...\n", Type.Normal);
+        }
         SimpleModeSession.StartSession(args);
+    }
+
+    private static bool DisplayTUIModeWarning()
+    {
+        SimpleModeUtils.Message(Settings.Banner, Type.Warning);
+        return SimpleModeUtils.QueryYnInput("Use risky program?");
     }
 }

@@ -10,7 +10,7 @@ public static class MainSession
     public static Window TopWindow => WindowStack.Peek();
     private static Queue<Window> _windowRenderQueue = [];
     public static bool Running = true;
-    
+
     public static void StartSession(string[] args)
     {
         // Initialise stuff
