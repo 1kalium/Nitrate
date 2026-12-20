@@ -84,9 +84,9 @@ public abstract partial class Window
             {
                 /* Print any text on the line and clamp the length according to the window's width. Afterwards, jump
                 the row variable to the end of the text and fill any remaining space */
-                if (Text != null && !textHasBeenDrawn && line < textAsLines.Length)
+                if (!textHasBeenDrawn && line < textAsLines.Length)
                 {
-                    string? textToPrint = textAsLines[line][..Math.Min(textAsLines[line].Length, Width)];
+                    string textToPrint = textAsLines[line][..Math.Min(textAsLines[line].Length, Width)];
                     ScrBuffer.Append(textToPrint);
                     row += textToPrint.Length - row;
                     textHasBeenDrawn = true;

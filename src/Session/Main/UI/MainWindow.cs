@@ -17,7 +17,7 @@ public class MainWindow : Window
             Y = 1,
             Height = 5,
             Width = 10,
-            Text = "Hello\nworld!",
+            Text = "Hello\nworld!\nThis\nexceeeeeeeeeeeds\nThe\nActual\nDocument!",
         };
         testWindow.SetColorAttr(ANSI.ColorFG.BrightWhite, ANSI.ColorBG.Blue);
         AddSubWindow(testWindow);
