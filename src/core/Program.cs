@@ -10,6 +10,7 @@ public static class Settings
                                  "Many essential functions you may expect within a regular text editor may be incomplete, buggy or entirely absent. Use at your own discretion. " +
                                  "We are not held liable for possible unintended data manipulation or data loss side-effects";
     public const int ShiftWidth = 4;
+    public static bool ReadBanner = false;
 }
 
 
@@ -22,7 +23,10 @@ class Program
             if (DisplayTUIModeWarning())
                 MainSession.StartSession(args);
             else
-                SimpleModeUtils.Message("Continuing in Simple Mode...\n", Type.Normal);
+            {
+                Settings.ReadBanner = true;
+                SimpleModeUtils.Message("Continuing in Simple Mode...", Type.Normal);
+            }
         }
         SimpleModeSession.StartSession(args);
     }
@@ -30,6 +34,6 @@ class Program
     private static bool DisplayTUIModeWarning()
     {
         SimpleModeUtils.Message(Settings.Banner, Type.Warning);
-        return SimpleModeUtils.QueryYnInput("Use risky program?");
+        return SimpleModeUtils.QueryYnInput("Use risky program? (Selecting 'n' will continue in stable CLI mode)");
     }
 }

@@ -25,7 +25,9 @@ public static class SimpleModeSession
         
         Console.WriteLine($"{Settings.Version} (simple mode)");
         Console.WriteLine("Welcome!\n");
-        Console.WriteLine($"NOTICE: {Settings.Banner}\n");
+        
+        if (!Settings.ReadBanner)
+            Console.WriteLine($"NOTICE: {Settings.Banner}\n");
 
         // Assign event handler
         SessionClipboard.CBoardEventHandler += OnMessageEvent;
