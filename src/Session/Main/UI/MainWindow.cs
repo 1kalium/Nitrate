@@ -20,7 +20,7 @@ public class MainWindow : Window
         // BarTest bottomBar = new();
 
         BarTest testBar = new();
-        testBar.AddSubWindow(new Label { X = 1, Y = 1, Text = "Hello, world!" });
+        testBar.AddSubWindow(new Label { X = 1, Y = 1, Height = 10, Text = "Hello, world!" });
         
         AddSubWindow(testBar);
     }

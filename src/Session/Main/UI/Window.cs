@@ -47,6 +47,14 @@ public abstract partial class Window
 
     public void Render()
     {
+        // If Superview is null, we assume this is the toplevel window. In that case, render any subviews
+        if (SuperWindow == null)
+        {
+            NeedsDraw = false;
+            RenderSubWindows(this);
+            return;
+        }
+        
         for (int line = 0; line < Height; ++line)
         {
             ScrBuffer.Append(ANSI.SetCursorPos(Y + line, X));
