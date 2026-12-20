@@ -26,7 +26,6 @@ public static class SimpleModeSession
         Console.WriteLine($"{Settings.Version} (simple mode)");
         Console.WriteLine("Welcome!");
         Console.WriteLine($"NOTICE: {Settings.Banner}\n");
-        Console.WriteLine("NOTICE: Currently running in simple mode. A full user interface will be added in future builds.\n");
 
         // Assign event handler
         SessionClipboard.CBoardEventHandler += OnMessageEvent;
