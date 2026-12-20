@@ -40,6 +40,7 @@ public abstract partial class Window
     
     public Window()
     {
+        SuperWindowChanged += OnSuperWindowChanged;
     }
     
     /* Drawing functions */

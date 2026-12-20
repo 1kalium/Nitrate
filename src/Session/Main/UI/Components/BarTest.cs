@@ -9,6 +9,6 @@ public class BarTest : Window
         // Set inherent attributes
         Height = 1;
         Width = Console.WindowWidth;
-        SetColorAttr(ANSI.ColorFG.Black, ANSI.ColorBG.White);
+        SetColorAttr(ANSI.ColorFG.White, ANSI.ColorBG.Blue);
     }
 }

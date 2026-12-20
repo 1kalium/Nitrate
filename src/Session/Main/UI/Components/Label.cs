@@ -6,11 +6,12 @@ public class Label : Window
 {
     public Label()
     {
+        TextChanged += OnTextChanged;
     }
 
-    protected override void OnTextChanged()
+    protected override void OnTextChanged(object? sender, EventArgs e)
     {
-        base.OnTextChanged();
+        base.OnTextChanged(sender, e);
         Width = Text.Length;
     }
 }
