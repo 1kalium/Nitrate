@@ -44,6 +44,7 @@ public abstract partial class Window
     
     /* Drawing functions */
 
+    // TODO: Render sub-elements relative to the superwindow
     public void Render(bool renderSubWindows = true)
     {
         // If Superview is null, we assume this is the toplevel window. In that case, render any subviews

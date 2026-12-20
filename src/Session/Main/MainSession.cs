@@ -37,7 +37,7 @@ public static class MainSession
         while (Running)
         {
             // Handle Logic & event Handling here
-            // InputHandler.QueryInput();
+            InputHandler.QueryInput();
             
             // Handle Drawing here
             
@@ -87,7 +87,7 @@ public static class MainSession
         // Render any collected windows
         if (_windowRenderQueue.Count > 0)
         {
-            ScrBuffer.Append(ANSI.EraseScreen());
+            // ScrBuffer.Append(ANSI.EraseScreen());
             Console.CursorVisible = false;
             
             foreach (Window window in _windowRenderQueue)

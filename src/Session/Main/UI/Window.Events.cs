@@ -5,6 +5,18 @@ public abstract partial class Window
     public event EventHandler? TextChanged;
     public event EventHandler? SuperWindowChanged;
 
+    public void SetNeedsDraw()
+    {
+        NeedsDraw = true;
+    }
+
+    /// <summary>
+    /// React to InputHandler key input event
+    /// </summary>
+    protected virtual void OnKeyPressed(object? sender, InputHandler.InputEventArgs e)
+    {
+    }
+
     protected virtual void OnTextChanged(object? sender, EventArgs e)
     {
     }

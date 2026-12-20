@@ -1,4 +1,5 @@
 ﻿using Nitrate.Main.Components;
+using Nitrate.Session.Main;
 
 namespace Nitrate.Main;
 
@@ -10,22 +11,20 @@ public class MainWindow : Window
 {
     public MainWindow()
     {
-        // BarTest topBar = new();
-        // topBar.AddSubWindow(new Label
-        // {
-        //     X = 0,
-        //     Y = 0,
-        //     Text = "Hello, world!"
-        // });
-        
-        // BarTest bottomBar = new();
+        Bar topbar = new();
+        topbar.AddSubWindow(new Label { X = 1, Text = Settings.Version });
 
-        Bar bar = new();
-        bar.AddSubWindow(new Label { X = 1, Text = "This is a label object" });
+        string text2 = "Ln x / Col x / 100%";
+        topbar.AddSubWindow(new Label { X = Console.WindowWidth - text2.Length - 1, Text = text2 });
 
-        string text2 = "This is also a label object, you have no idea how long ts took me to get right";
-        bar.AddSubWindow(new Label { X = Console.WindowWidth - text2.Length, Text = text2 });
+        Bar bottomBar = new() { Y = Console.WindowHeight - 1 };
+        bottomBar.AddSubWindow(new Label { X = 1, Y = bottomBar.Y, Text = "Untitled (placeholder)" });
         
-        AddSubWindow(bar);
+        string bottomText2 = "FileSize: 69,420 Bytes";
+        bottomBar.AddSubWindow(new Label { X = Console.WindowWidth - bottomText2.Length - 1, Y = bottomBar.Y, Text = bottomText2 });
+
+        EditorPane editor = new();
+        
+        AddSubWindow(topbar, editor, bottomBar);
     }
 }
