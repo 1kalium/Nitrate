@@ -2,7 +2,7 @@
 
 using static MainSession;
 
-public class BarTest : WindowBase
+public class BarTest : Window
 {
     public BarTest()
     {

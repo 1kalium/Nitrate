@@ -6,8 +6,9 @@ public static class MainSession
 {
     public static Document Doc;
     public static DisplayBuffer ScrBuffer = new();
-    public static Stack<WindowBase> WindowStack = new();
-    public static WindowBase TopWindow => WindowStack.Peek();
+    public static Stack<Window> WindowStack = new();
+    public static Window TopWindow => WindowStack.Peek();
+    private static Queue<Window> _windowRenderQueue = [];
     public static bool Running = true;
     
     public static void StartSession(string[] args)
@@ -49,30 +50,47 @@ public static class MainSession
         }
     }
 
+    private static void _checkSubWindowsNeedDrawing(Window window)
+    {
+        if (window.SubWindows.Count == 0) return;
+        
+        foreach (Window subWindow in window.SubWindows)
+        {
+            if (subWindow.NeedsDraw)
+            {
+                _windowRenderQueue.Enqueue(subWindow);
+            }
+            _checkSubWindowsNeedDrawing(subWindow);
+        }
+    }
+
     private static void RefreshScreen()
     {
         bool drawn = false;
-
+    
         // if (HasWindowSizeChanged())
         //     drawn = true;
         
-        // Render from the bottom up so we don't obscure items on the top of the stack
-        foreach (WindowBase window in WindowStack.Reverse())
+        // Recursively search through subwindows and collect windows that require rendering from the bottom up.
+        foreach (Window window in WindowStack.Reverse())
         {
-            if (window.NeedsDraw)
-            {
-                Console.CursorVisible = false;
-                Console.SetCursorPosition(0, 0);
-                window.Render();
-                drawn = true;
-            }
+            _checkSubWindowsNeedDrawing(window);
         }
 
-        if (!drawn)
+        // Render any collected windows
+        foreach (Window window in _windowRenderQueue)
         {
-            ScrBuffer.Flush();
-            Console.CursorVisible = true;
+            Console.CursorVisible = false;
+            Console.SetCursorPosition(0, 0);
+            window.Render();
+            drawn = true;
         }
+
+        if (!drawn) return;
+        
+        _windowRenderQueue = [];  // Empty queue for the next rendering pass
+        ScrBuffer.Flush();
+        Console.CursorVisible = true;
     }
 
     // private static bool HasWindowSizeChanged()

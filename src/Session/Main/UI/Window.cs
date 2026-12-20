@@ -4,7 +4,7 @@ namespace Nitrate.Main;
 
 using static MainSession;
 
-public abstract class WindowBase
+public abstract partial class Window
 {
     public int X = 0;
     public int Y = 0;
@@ -12,19 +12,35 @@ public abstract class WindowBase
     public int Height = 1;
     public int XOffset = 0;
     public int YOffset = 0;
-    public string Text = "";
-    public bool NeedsDraw = true;
-    private ANSI.ColorFG _colorForeground = ANSI.ColorFG.White;
-    private ANSI.ColorBG _colorBackground = ANSI.ColorBG.Black;
-    public List<WindowBase> SubWindows { get; private set; } = new();
-    
-    public event EventHandler? TextChanged;
+    public string Text
+    {
+        get;
+        set
+        {
+            field = value;
+            TextChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
 
-    public WindowBase()
+    public bool NeedsDraw = true;
+    public ANSI.ColorFG ColorForeground { get; internal set; }
+    public ANSI.ColorBG ColorBackground { get; internal set; }
+
+    // Meta
+    public Window? SuperWindow
+    {
+        get;
+        set
+        {
+            field = value;
+            SuperWindowChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+    public List<Window> SubWindows { get; private set; } = new();
+    
+    public Window()
     {
     }
-    
-    /* Event handling */
     
     /* Drawing functions */
 
@@ -40,7 +56,7 @@ public abstract class WindowBase
             for (int row = 0; row < Width; ++row)
             {
                 // Print text only on the first line
-                if (line == 0 && row < Math.Min(Text.Length, Width))
+                if (Text != null && line == 0 && row < Math.Min(Text.Length, Width))
                     ScrBuffer.Append(Text[row]);
                 else
                     ScrBuffer.Append(' ');
@@ -57,22 +73,23 @@ public abstract class WindowBase
         RenderSubWindows(this);
     }
 
-    private void RenderSubWindows(WindowBase window)
+    private void RenderSubWindows(Window window)
     {
         // Base case
         if (window.SubWindows.Count == 0) return;
 
-        foreach (WindowBase subwindow in window.SubWindows)
+        foreach (Window subwindow in window.SubWindows)
         {
             subwindow.Render();
         }
     }
     
     /* Subview management */
-    public void AddSubWindow(params WindowBase[] windows)
+    public void AddSubWindow(params Window[] windows)
     {
-        foreach (WindowBase window in windows)
+        foreach (Window window in windows)
         {
+            window.SuperWindow = this;
             SubWindows.Add(window);
         }
     }
@@ -84,23 +101,23 @@ public abstract class WindowBase
     /// </summary>
     public void SetColorAttr(ANSI.ColorFG foreground)
     {
-        _colorForeground = foreground;
+        ColorForeground = foreground;
     }
 
     public void SetColorAttr(ANSI.ColorFG fg, ANSI.ColorBG background)
     {
-        _colorForeground = fg;
-        _colorBackground = background;
+        ColorForeground = fg;
+        ColorBackground = background;
     }
 
     public void ResetColorAttr()
     {
-        _colorForeground = ANSI.ColorFG.White;
-        _colorBackground = ANSI.ColorBG.Black;
+        ColorForeground = ANSI.ColorFG.White;
+        ColorBackground = ANSI.ColorBG.Black;
     }
     
     protected void WriteColorToDispBuffer()
     {
-        ScrBuffer.Append($"\x1b[{(int)_colorBackground};{(int)_colorForeground}m");
+        ScrBuffer.Append($"\x1b[{(int)ColorForeground};{(int)ColorBackground}m");
     }
 }
