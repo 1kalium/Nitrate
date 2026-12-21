@@ -2,8 +2,9 @@
 
 public abstract partial class Window
 {
-    public event EventHandler? TextChanged;
-    public event EventHandler? SuperWindowChanged;
+    public event EventHandler<InputHandler.InputEventArgs> KeyPressed;
+    public event EventHandler TextChanged;
+    public event EventHandler SuperWindowChanged;
 
     public void SetNeedsDraw()
     {

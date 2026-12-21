@@ -6,7 +6,7 @@ namespace Nitrate.Main;
 public static class MainSession
 {
     public static Document Doc;
-    public static Editor EditorPane = new();
+    public static Editor EditorPane;
     public static DisplayBuffer ScrBuffer = new();
     public static Stack<Window> WindowStack = new();
     public static Window TopWindow => WindowStack.Peek();
@@ -18,6 +18,9 @@ public static class MainSession
         // Initialise stuff
         string file = Document.GetFileNameFromArgs(args);
         Doc = file.Length > 0 ? new Document(file) : new Document();
+
+        // Must be initialised after document creation or shit hits the fan
+        EditorPane = new Editor();
         
         // Cursor should be invisible by default to prevent flickering during drawing
         

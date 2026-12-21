@@ -6,6 +6,8 @@ using static MainSession;
 
 public class Editor : Window
 {
+    public Document Doc => MainSession.Doc;
+    
     public Editor()
     {
         X = 0;
@@ -15,14 +17,16 @@ public class Editor : Window
 
         InputHandler.KeyPressed += OnKeyPressed;
         TextChanged += OnTextChanged;
+        
+        Doc.Buffer.GetBuffer.ForEach(s => Text += s + '\n');
     }
 
-    private void UpdateText()
+    protected override void OnTextChanged(object? sender, EventArgs e)
     {
+        base.OnTextChanged(sender, e);
     }
 
     protected override void OnKeyPressed(object? sender, InputHandler.InputEventArgs e)
     {
-        Text += e.KeyInfo.KeyChar;
     }
 }

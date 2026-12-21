@@ -1,10 +1,12 @@
-﻿namespace Nitrate;
+﻿using System;
+
+namespace Nitrate;
 
 /// <summary>
 /// The buffer stores the file contents into memory, and allows insertion/deletion operations upon
 /// the loaded data. The position of insertion/deletion is determined by the position of the BufferPosition object.
 /// </summary>
-public class Buffer
+public partial class Buffer
 {
     public enum BufferState
     {
@@ -53,6 +55,7 @@ public class Buffer
         if (_buffer.Count < 1)
             _buffer = [""];
 
+        OnFileLoaded();
         return true;
     }
 
@@ -82,6 +85,8 @@ public class Buffer
         }
         
         State = BufferState.Saved;
+        
+        OnFileSaved();
         return true;
     }
     
@@ -147,6 +152,7 @@ public class Buffer
         Position.Right(contents.Length);
         
         State = BufferState.Modified;
+        BufferModified.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>
@@ -190,7 +196,10 @@ public class Buffer
         }
 
         if (operated)
+        {
             State = BufferState.Modified;
+            BufferModified.Invoke(this, EventArgs.Empty);
+        }
     }
 
     public void EraseLine()
@@ -260,7 +269,10 @@ public class Buffer
         }
 
         if (edited)
+        {
             State = BufferState.Modified;
+            BufferModified.Invoke(this, EventArgs.Empty);
+        }
     }
     
     /* DEBUG */

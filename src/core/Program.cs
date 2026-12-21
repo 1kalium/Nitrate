@@ -14,7 +14,6 @@ public static class Settings
     public static bool SkipBanner = true;  // <-- NOTE: Disable this during release!!!
 }
 
-
 class Program
 {
     static void Main(string[] args)

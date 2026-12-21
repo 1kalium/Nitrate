@@ -5,7 +5,6 @@ namespace Nitrate.Main.Components;
 public class EditorTopBar : Bar
 {
     private Editor Editor => MainSession.EditorPane;
-    private Document Doc => MainSession.Doc;
     private Label _leftLabelSettingsVer = new() { Text = Settings.Version };
     private Label _rightLabelDocLoc = new();
 
@@ -20,7 +19,7 @@ public class EditorTopBar : Bar
         
         AddSubWindow(_leftLabelSettingsVer, _rightLabelDocLoc);
     }
-
+    
     private void OnEditorTextChanged(object? sender, EventArgs e)
     {
         UpdateRightLabel();
@@ -29,7 +28,7 @@ public class EditorTopBar : Bar
     private string UpdateRightLabel()
     {
         SetNeedsDraw();
-        int percentage = Doc.Buffer.Position.Y + 1 / Doc.Buffer.LineCount;
-        return $"Ln {Doc.Buffer.Position.Y + 1} / Col {Doc.Buffer.Position.X + 1} / {percentage}%";
+        int percentage = Editor.Doc.Buffer.Position.Y + 1 / Editor.Doc.Buffer.LineCount;
+        return $"Ln {Editor.Doc.Buffer.Position.Y + 1} / Col {Editor.Doc.Buffer.Position.X + 1} / {percentage}%";
     }
 }

@@ -11,6 +11,12 @@ public abstract partial class Window
         LeftToRight,
         RightToLeft,
     }
+
+    public enum WindowMode
+    {
+        Viewing,
+        Scrolling,
+    }
     
     public int X = 0;
     public int Y = 0;
@@ -32,6 +38,7 @@ public abstract partial class Window
     public ANSI.ColorFG ColorForeground { get; internal set; }
     public ANSI.ColorBG ColorBackground { get; internal set; }
     public TextDirectionEnum TextDirection = TextDirectionEnum.LeftToRight;
+    public WindowMode CurrentMode = WindowMode.Viewing;
 
     // Meta
     public Window? SuperWindow
@@ -43,15 +50,15 @@ public abstract partial class Window
             SuperWindowChanged?.Invoke(this, EventArgs.Empty);
         }
     }
-    public List<Window> SubWindows { get; private set; } = new();
-    
+    public List<Window> SubWindows { get; } = [];
+
     public Window()
     {
     }
     
     /* Drawing functions */
 
-    // TODO: Render sub-elements relative to the superwindow
+    // TODO: Implement window offsets, maybe consolidate inner functionality into seperate functions.
     public void Render(bool renderSubWindows = true)
     {
         // If Superview is null, we assume this is the toplevel window. In that case, render any subviews
@@ -84,11 +91,9 @@ public abstract partial class Window
             {
                 /* Print any text on the line and clamp the length according to the window's width. Afterwards, jump
                 the row variable to the end of the text and fill any remaining space */
-                if (!textHasBeenDrawn && line < textAsLines.Length)
+                if (!textHasBeenDrawn && textAsLines is not [] && line < textAsLines.Length)
                 {
-                    string textToPrint = textAsLines[line][..Math.Min(textAsLines[line].Length, Width)];
-                    ScrBuffer.Append(textToPrint);
-                    row += textToPrint.Length - row;
+                    DrawLine(line, row, textAsLines, out row);
                     textHasBeenDrawn = true;
 
                     if (row >= Width)
@@ -109,9 +114,12 @@ public abstract partial class Window
             RenderSubWindows(this);
     }
 
-    // private void DrawLine()
-    // {
-    // }
+    private void DrawLine(int line, int row, string[] textAsLines, out int newRow)
+    {
+        string textToPrint = textAsLines[line][..Math.Min(textAsLines[line].Length, Width)];
+        ScrBuffer.Append(textToPrint);
+        newRow = row + textToPrint.Length - row;
+    }
 
     private void RenderSubWindows(Window window)
     {
