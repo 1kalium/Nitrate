@@ -55,7 +55,7 @@ public partial class Buffer
         if (_buffer.Count < 1)
             _buffer = [""];
 
-        OnFileLoaded();
+        FileLoaded?.Invoke(this, EventArgs.Empty);
         return true;
     }
 
@@ -86,7 +86,7 @@ public partial class Buffer
         
         State = BufferState.Saved;
         
-        OnFileSaved();
+        FileSaved?.Invoke(this, EventArgs.Empty);
         return true;
     }
     
@@ -152,7 +152,7 @@ public partial class Buffer
         Position.Right(contents.Length);
         
         State = BufferState.Modified;
-        BufferModified.Invoke(this, EventArgs.Empty);
+        BufferModified?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>
@@ -198,7 +198,7 @@ public partial class Buffer
         if (operated)
         {
             State = BufferState.Modified;
-            BufferModified.Invoke(this, EventArgs.Empty);
+            BufferModified?.Invoke(this, EventArgs.Empty);
         }
     }
 
@@ -271,7 +271,7 @@ public partial class Buffer
         if (edited)
         {
             State = BufferState.Modified;
-            BufferModified.Invoke(this, EventArgs.Empty);
+            BufferModified?.Invoke(this, EventArgs.Empty);
         }
     }
     

@@ -8,9 +8,9 @@ public static class MainSession
     public static Document Doc;
     public static Editor EditorPane;
     public static DisplayBuffer ScrBuffer = new();
-    public static Stack<Window> WindowStack = new();
-    public static Window TopWindow => WindowStack.Peek();
-    private static Queue<Window> _windowRenderQueue = [];
+    public static Stack<WindowBase> WindowStack = new();
+    public static WindowBase TopWindowBase => WindowStack.Peek();
+    private static Queue<WindowBase> _windowRenderQueue = [];
     public static bool Running = true;
 
     public static void StartSession(string[] args)
@@ -20,7 +20,14 @@ public static class MainSession
         Doc = file.Length > 0 ? new Document(file) : new Document();
 
         // Must be initialised after document creation or shit hits the fan
-        EditorPane = new Editor();
+        EditorPane = new Editor
+        {
+            X = 0,
+            Y = 0,
+            Width = Console.WindowWidth,
+            Height = Console.WindowHeight
+        };
+        EditorPane.SetColorAttr(ANSI.ColorFG.BrightWhite, ANSI.ColorBG.BrightBlack);
         
         // Cursor should be invisible by default to prevent flickering during drawing
         
@@ -59,11 +66,11 @@ public static class MainSession
     /// Recursively search through all windows and subwindows and enqueue any outstanding windows
     /// that need to be redrawn.
     /// </summary>
-    private static void _checkSubWindowsNeedDrawing(Window window)
+    private static void _checkSubWindowsNeedDrawing(WindowBase windowBase)
     {
-        if (window.SubWindows.Count == 0) return;
+        if (windowBase.SubWindows.Count == 0) return;
         
-        foreach (Window subWindow in window.SubWindows)
+        foreach (WindowBase subWindow in windowBase.SubWindows)
         {
             if (subWindow.NeedsDraw)
             {
@@ -84,7 +91,7 @@ public static class MainSession
         //     drawn = true;
         
         // Recursively search through subwindows and collect windows that require rendering from the bottom up.
-        foreach (Window window in WindowStack.Reverse())
+        foreach (WindowBase window in WindowStack.Reverse())
         {
             _checkSubWindowsNeedDrawing(window);
         }
@@ -95,7 +102,7 @@ public static class MainSession
             // ScrBuffer.Append(ANSI.EraseScreen());
             Console.CursorVisible = false;
             
-            foreach (Window window in _windowRenderQueue)
+            foreach (WindowBase window in _windowRenderQueue)
             {
                 Console.SetCursorPosition(window.X, window.Y);
                 window.Render(false);

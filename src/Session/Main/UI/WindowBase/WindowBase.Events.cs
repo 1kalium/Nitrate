@@ -1,23 +1,37 @@
 ﻿namespace Nitrate.Main;
 
-public abstract partial class Window
+public abstract partial class WindowBase
 {
-    public event EventHandler<InputHandler.InputEventArgs> KeyPressed;
-    public event EventHandler TextChanged;
-    public event EventHandler SuperWindowChanged;
+    public event EventHandler<InputHandler.InputEventArgs>? KeyPressed;
+    public event EventHandler? TextChanged;
+    public event EventHandler? SuperWindowChanged;
+    public event EventHandler? DrawingContent;
 
+    /// <summary>
+    /// Marks window object as ready for drawing
+    /// </summary>
     public void SetNeedsDraw()
     {
         NeedsDraw = true;
     }
 
     /// <summary>
-    /// React to InputHandler key input event
+    /// Used for drawing custom content
+    /// </summary>
+    protected virtual void OnDrawingContent(object? sender, EventArgs e)
+    {
+    }
+
+    /// <summary>
+    /// Used for handling any user input that enters the window
     /// </summary>
     protected virtual void OnKeyPressed(object? sender, InputHandler.InputEventArgs e)
     {
     }
 
+    /// <summary>
+    /// Handles Text field changes
+    /// </summary>
     protected virtual void OnTextChanged(object? sender, EventArgs e)
     {
         SetNeedsDraw();
