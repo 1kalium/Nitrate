@@ -14,5 +14,6 @@ public class Label : Window
     {
         base.OnTextChanged(sender, e);
         Width = Text.Length;
+        SetNeedsDraw();
     }
 }

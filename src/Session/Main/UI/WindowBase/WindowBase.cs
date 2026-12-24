@@ -8,13 +8,6 @@ using static MainSession;
 public abstract partial class WindowBase
 {
     // public record struct Viewport(int X, int Y, int Width, int Height, int XOffset, int YOffset);
-
-    public enum TextDirectionEnum
-    {
-        LeftToRight,
-        RightToLeft,
-    }
-
     public enum WindowMode
     {
         Viewing,
@@ -27,6 +20,11 @@ public abstract partial class WindowBase
     public int Height = 1;
     public int XOffset = 0;
     public int YOffset = 0;
+    // TODO: Implement this eventually
+    // public int PadLeft = 0;
+    // public int PadRight = 0;
+    // public int PadTop = 0;
+    // public int PadBottom = 0;
     public string? Text
     {
         get;
@@ -40,7 +38,6 @@ public abstract partial class WindowBase
     public bool NeedsDraw = true;
     public ANSI.ColorFG ColorForeground { get; internal set; }
     public ANSI.ColorBG ColorBackground { get; internal set; }
-    public TextDirectionEnum TextDirection = TextDirectionEnum.LeftToRight;
     public WindowMode CurrentMode = WindowMode.Viewing;
 
     // Meta

@@ -11,6 +11,8 @@ public class MainWindow : WindowBase
 {
     public MainWindow()
     {
+        EditorTopBar topBar = new();
+
         // Bar testWindow = new()
         // {
         //     X = 0,
@@ -22,12 +24,14 @@ public class MainWindow : WindowBase
         // testWindow.SetColorAttr(ANSI.ColorFG.BrightWhite, ANSI.ColorBG.Blue);
 
 
-        TestInput testInput = new();
+        // TestInput testInput = new();
 
         // testWindow.AddSubWindow(testInput);
 
-        AddSubWindow(testInput);
-        
-        // AddSubWindow(MainSession.EditorPane);
+        // AddSubWindow(testInput);
+
+        TestInput testInput = new() { Y = Console.WindowHeight - 1, Text = "HEY ASSHOLE! TYPE HERE! " };
+
+        AddSubWindow(topBar, MainSession.EditorPane, testInput);
     }
 }

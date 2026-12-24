@@ -2,33 +2,54 @@
 
 namespace Nitrate.Main.Components;
 
-public class EditorTopBar : Bar
+public class EditorTopBar : DualBar
 {
     private Editor Editor => MainSession.EditorPane;
-    private Label _leftLabelSettingsVer = new() { Text = Settings.Version };
-    private Label _rightLabelDocLoc = new();
 
     public EditorTopBar()
     {
-        TextDirection = TextDirectionEnum.RightToLeft;
-        // Assign event handlers
+        // Idk why I have to seal the deals for these functions but okay
+        // My IDE is a fucking idiot sometimes istg
+        LeftLabel = new Label();
+        RightLabel = new Label();
+
+        UpdateLeftLabel(" " + Settings.Version);
+        UpdateRightLabel(GetDocumentLocationText());
+
         Editor.TextChanged += OnEditorTextChanged;
         
-        // Add sub-labels
-        _rightLabelDocLoc.Text = UpdateRightLabel();
-        
-        AddSubWindow(_leftLabelSettingsVer, _rightLabelDocLoc);
-    }
-    
-    private void OnEditorTextChanged(object? sender, EventArgs e)
-    {
-        UpdateRightLabel();
+        AddSubWindow(LeftLabel, RightLabel);
     }
 
-    private string UpdateRightLabel()
+    /// <summary>
+    /// Left label doesn't need updating for the top bar since it just displays the program version.
+    /// However, in future versions this may be changed but idk when.
+    /// </summary>
+    protected sealed override void UpdateLeftLabel(string contents)
     {
-        SetNeedsDraw();
-        int percentage = Editor.Doc.Buffer.Position.Y + 1 / Editor.Doc.Buffer.LineCount;
-        return $"Ln {Editor.Doc.Buffer.Position.Y + 1} / Col {Editor.Doc.Buffer.Position.X + 1} / {percentage}%";
+        if (LeftLabel.Text == contents) return;
+
+        LeftLabel.Text = contents;
+    }
+
+    protected sealed override void UpdateRightLabel(string contents)
+    {
+        if (RightLabel.Text == contents) return;
+
+        RightLabel.X = Width - contents.Length;
+        RightLabel.Text = contents;
+    }
+
+    private string GetDocumentLocationText()
+    {
+        int percentage = Editor.Doc.Buffer.Position.Y + 1 / Editor.Doc.Buffer.LineCount * 100;
+        int x = Editor.Doc.Buffer.Position.X + 1;
+        int y = Editor.Doc.Buffer.Position.Y + 1;
+        return $"Ln {x} / Col {y} / {percentage}% ";
+    }
+
+    private void OnEditorTextChanged(object? sender, EventArgs e)
+    {
+        UpdateRightLabel(GetDocumentLocationText());
     }
 }

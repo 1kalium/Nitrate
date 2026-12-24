@@ -10,7 +10,6 @@ public class TestInput : Bar
     {
         X = 0;
         Y = Console.WindowHeight - 1;
-        Text = "Enter your shit here!";
 
         InputHandler.KeyPressed += OnKeyPressed;
         TextChanged += OnTextChanged;

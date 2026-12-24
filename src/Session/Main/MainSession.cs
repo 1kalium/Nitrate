@@ -23,9 +23,9 @@ public static class MainSession
         EditorPane = new Editor
         {
             X = 0,
-            Y = 0,
+            Y = 1,
             Width = Console.WindowWidth,
-            Height = Console.WindowHeight
+            Height = Console.WindowHeight - 2
         };
         EditorPane.SetColorAttr(ANSI.ColorFG.BrightWhite, ANSI.ColorBG.BrightBlack);
         
