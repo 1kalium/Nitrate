@@ -9,7 +9,7 @@ public static class MainSession
     public static Editor EditorPane;
     public static DisplayBuffer ScrBuffer = new();
     public static Stack<WindowBase> WindowStack = new();
-    public static WindowBase TopWindowBase => WindowStack.Peek();
+    public static WindowBase TopWindow => WindowStack.Peek();
     private static Queue<WindowBase> _windowRenderQueue = [];
     public static bool Running = true;
 

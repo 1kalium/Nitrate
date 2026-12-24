@@ -2,7 +2,6 @@
 
 public abstract partial class WindowBase
 {
-    public event EventHandler<InputHandler.InputEventArgs>? KeyPressed;
     public event EventHandler? TextChanged;
     public event EventHandler? SuperWindowChanged;
     public event EventHandler? DrawingContent;
@@ -23,9 +22,9 @@ public abstract partial class WindowBase
     }
 
     /// <summary>
-    /// Used for handling any user input that enters the window
+    /// NOTE: Assign InputHandler's KeyPressed event handler this function in order to register it!
     /// </summary>
-    protected virtual void OnKeyPressed(object? sender, InputHandler.InputEventArgs e)
+    protected virtual void OnKeyPressed(object? sender, ConsoleKeyInfo key)
     {
     }
 

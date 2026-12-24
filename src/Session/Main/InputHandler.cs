@@ -1,26 +1,16 @@
 ﻿namespace Nitrate.Main;
 
-public static class InputHandler
+public class InputHandler
 {
-    public class InputEventArgs : EventArgs
-    {
-        public ConsoleKeyInfo KeyInfo;
-    }
-    
-    public static event EventHandler<InputEventArgs> KeyPressed;
+    public static event EventHandler<ConsoleKeyInfo>? KeyPressed;
 
+    /* TODO: Assigning windows to a global event handler may not be the best idea, we should try
+     having it raise events on currently active windows, but we don't really have an efficient way
+     of doing such things like that yet. */
     public static void QueryInput()
     {
-        if (Console.KeyAvailable)
-        {
-            ConsoleKeyInfo key = Console.ReadKey(true);
-            OnKeyPressed(key);
-        }
-    }
-
-    public static void OnKeyPressed(ConsoleKeyInfo key)
-    {
-        InputEventArgs e = new() { KeyInfo = key };
-        KeyPressed.Invoke(typeof(InputHandler), e);
+        if (!Console.KeyAvailable) return;
+        ConsoleKeyInfo key = Console.ReadKey(true);
+        KeyPressed?.Invoke(typeof(InputHandler), key);
     }
 }

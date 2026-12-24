@@ -10,7 +10,6 @@ public class Editor : Window
     
     public Editor()
     {
-        InputHandler.KeyPressed += OnKeyPressed;
         TextChanged += OnTextChanged;
         
         // Assign buffer event handlers 
@@ -37,10 +36,5 @@ public class Editor : Window
     protected override void OnTextChanged(object? sender, EventArgs e)
     {
         base.OnTextChanged(sender, e);
-    }
-
-    protected override void OnKeyPressed(object? sender, InputHandler.InputEventArgs e)
-    {
-        Text = e.KeyInfo.Key.ToString();
     }
 }
